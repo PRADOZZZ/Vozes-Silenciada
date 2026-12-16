@@ -70,7 +70,7 @@ const relatos = [
         profissao: "Estudante Universitária",
         agressor: "Namorado",
         duracao: "2 anos",
-        detalhes: "Elena era bolsista em uma universidade federal quando conheceu seu agressor, também estudante. Inicialmente apoio, ele gradualmente começou a sabotar seus estudos - escondia material, desligava o alarme para que ela perdesse provas e a pressionava a abandonar o curso. A violência culminou quando ele a agrediu no estacionamento da universidade após ela receber uma nota melhor que a dele.",
+        detalhes: "Elena era bolsista em uma universidade federal quando conheceu seu agressor, também estudante. Inicialmente apoiador, ele gradualmente começou a sabotar seus estudos - escondia material, desligava o alarme para que ela perdesse provas e a pressionava a abandonar o curso. A violência culminou quando ele a agrediu no estacionamento da universidade após ela receber uma nota melhor que a dele.",
         superacao: "Concluiu a graduação com honras, entrou no mestrado e fundou um coletivo de mulheres na universidade para apoio mútuo. Ganhou uma bolsa de estudos no exterior.",
         apoio: "Apoio da coordenação do curso, atendimento na universidade e medida protetiva concedida rapidamente.",
         tags: ["violência universitária", "sabotagem", "coletivo feminino", "bolsa exterior"]
@@ -611,198 +611,128 @@ const relatos = [
         profissao: "Guia de Turismo na Floresta",
         agressor: "Colegas guias e clientes",
         duracao: "8 anos",
-        detalhes: "Patrícia conduzia grupos na floresta amazônica quando começou a sofrer assédio de clientes durante expedições de vários dias. Colegas homens espalhavam que ela 'não era confiável' para guiar grupos grandes e em uma expedição, um cliente tentou agredi-la sexualmente durante a noite, far de qualquer socorro.",
+        detalhes: "Patrícia conduzia grupos na floresta amazônica quando começou a sofrer assédio de clientes durante expedições de vários dias. Colegas homens espalhavam que ela 'não era confiável' para guiar grupos grandes e em uma expedição, um cliente tentou agredi-la sexualmente durante a noite, longe de qualquer socorro.",
         superacao: "Especializou-se em expedições apenas para mulheres, criou roteiros focados em conhecimento tradicional feminino e hoje treina outras mulheres como guias. Desenvolveu um protocolo de segurança para turismo na floresta.",
         apoio: "Apoio da associação de guias, órgãos de turismo e comunidades tradicionais.",
         tags: ["turismo", "floresta", "segurança", "conhecimento tradicional"]
     }
 ];
 
-// DOM Elements
-const relatosContainer = document.getElementById('relatosContainer');
-const searchInput = document.getElementById('searchInput');
-const searchBtn = document.getElementById('searchBtn');
-const yearFilter = document.getElementById('yearFilter');
-const regionFilter = document.getElementById('regionFilter');
-const resetFilters = document.getElementById('resetFilters');
-const backBtn = document.getElementById('backBtn');
-const modal = document.getElementById('relatoModal');
-const closeModal = document.querySelector('.close-modal');
-const modalContent = document.getElementById('modalContent');
+/* ---------- Interface da página de relatos ---------- */
+(function () {
+    'use strict';
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var regioes = { 'norte': 'Norte', 'nordeste': 'Nordeste', 'centro-oeste': 'Centro-Oeste', 'sudeste': 'Sudeste', 'sul': 'Sul' };
 
-// Render relatos
-function renderRelatos(filteredRelatos = relatos) {
-    relatosContainer.innerHTML = '';
-    
-    if (filteredRelatos.length === 0) {
-        relatosContainer.innerHTML = `
-            <div class="no-results" style="grid-column: 1 / -1; text-align: center; padding: 50px;">
-                <i class="fas fa-search" style="font-size: 3rem; color: var(--medium-gray); margin-bottom: 20px;"></i>
-                <h3 style="color: var(--primary-color); margin-bottom: 10px;">Nenhum relato encontrado</h3>
-                <p>Tente ajustar os filtros ou usar termos de busca diferentes.</p>
-            </div>
-        `;
-        return;
-    }
-    
-    filteredRelatos.forEach(relato => {
-        const relatoCard = document.createElement('div');
-        relatoCard.className = 'relato-card';
-        relatoCard.innerHTML = `
-            <div class="relato-image">
-                <i class="fas fa-user-circle"></i>
-            </div>
-            <div class="relato-content">
-                <h3 class="relato-title">${relato.nome}</h3>
-                <div class="relato-meta">
-                    <span><i class="fas fa-map-marker-alt"></i> ${relato.cidade}</span>
-                    <span><i class="fas fa-calendar-alt"></i> ${relato.ano}</span>
-                    <span><i class="fas fa-user"></i> ${relato.idade} anos</span>
-                </div>
-                <p class="relato-excerpt">${relato.detalhes.substring(0, 150)}...</p>
-                <button class="read-more-btn" data-id="${relato.id}">
-                    <i class="fas fa-book-open"></i> Ler história completa
-                </button>
-            </div>
-        `;
-        relatosContainer.appendChild(relatoCard);
-    });
-    
-    // Add event listeners to buttons
-    document.querySelectorAll('.read-more-btn').forEach(button => {
-        button.addEventListener('click', (e) => {
-            const id = parseInt(e.target.closest('button').dataset.id);
-            openModal(id);
+    var container = document.getElementById('relatosContainer');
+    var searchInput = document.getElementById('searchInput');
+    var yearFilter = document.getElementById('yearFilter');
+    var regionFilter = document.getElementById('regionFilter');
+    var resetFilters = document.getElementById('resetFilters');
+    var count = document.getElementById('resultCount');
+    var total = document.getElementById('totalRelatos');
+    var dialog = document.getElementById('relatoModal');
+    var modalContent = document.getElementById('modalContent');
+
+    function esc(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
         });
+    }
+    function norm(s) { return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+    function excerpt(t, n) {
+        if (t.length <= n) return t;
+        var cut = t.slice(0, n);
+        return cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:.\s-]+$/, '') + '…';
+    }
+
+    // anos a partir dos dados
+    Array.from(new Set(relatos.map(function (r) { return r.ano; }))).sort(function (a, b) { return b - a; })
+        .forEach(function (ano) {
+            var o = document.createElement('option');
+            o.value = ano; o.textContent = ano;
+            yearFilter.appendChild(o);
+        });
+
+    function render(list) {
+        if (!list.length) {
+            container.innerHTML = '<div class="no-results"><h3>Nenhum relato encontrado</h3><p>Tente ajustar os filtros ou usar termos de busca diferentes.</p></div>';
+        } else {
+            container.innerHTML = list.map(function (r) {
+                return '<article class="relato-card" id="relato-' + r.id + '">' +
+                    '<p class="relato-meta">' + esc(r.cidade) + ' · ' + r.ano + ' · ' + r.idade + ' anos</p>' +
+                    '<h3>' + esc(r.nome) + '</h3>' +
+                    '<p class="relato-role">' + esc(r.profissao) + '</p>' +
+                    '<p class="relato-excerpt">' + esc(excerpt(r.detalhes, 160)) + '</p>' +
+                    '<button class="read-more" type="button" data-id="' + r.id + '">Ler história completa<svg class="ico ico-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>' +
+                    '</article>';
+            }).join('');
+            if (window.gsap && !reduce) {
+                gsap.fromTo(container.children, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out', stagger: { each: 0.03, amount: 0.4 } });
+            }
+        }
+        total.textContent = list.length;
+        count.textContent = list.length === relatos.length
+            ? relatos.length + ' histórias'
+            : list.length + (list.length === 1 ? ' história encontrada' : ' histórias encontradas') + ' de ' + relatos.length;
+    }
+
+    function filter() {
+        var q = norm(searchInput.value.trim());
+        var y = yearFilter.value, rg = regionFilter.value;
+        render(relatos.filter(function (r) {
+            var okQ = !q || [r.nome, r.cidade, r.profissao].concat(r.tags).some(function (f) { return norm(f).indexOf(q) !== -1; });
+            return okQ && (y === 'all' || String(r.ano) === y) && (rg === 'all' || r.regiao === rg);
+        }));
+    }
+
+    function open(id, opener) {
+        var r = relatos.find(function (x) { return x.id === id; });
+        if (!r) return;
+        modalContent.innerHTML =
+            '<p class="relato-meta">' + esc(r.cidade) + ' · ' + esc(regioes[r.regiao] || r.regiao) + ' · relato de ' + r.ano + '</p>' +
+            '<h2 id="modalTitle">' + esc(r.nome) + '</h2>' +
+            '<dl class="facts">' +
+            '<div><dt>Idade</dt><dd>' + r.idade + ' anos</dd></div>' +
+            '<div><dt>Profissão</dt><dd>' + esc(r.profissao) + '</dd></div>' +
+            '<div><dt>Agressor</dt><dd>' + esc(r.agressor) + '</dd></div>' +
+            '<div><dt>Duração</dt><dd>' + esc(r.duracao) + '</dd></div>' +
+            '</dl>' +
+            '<h3>História completa</h3><p>' + esc(r.detalhes) + '</p>' +
+            '<div class="block block-growth"><h3>Processo de superação</h3><p>' + esc(r.superacao) + '</p></div>' +
+            '<div class="block block-support"><h3>Rede de apoio</h3><p>' + esc(r.apoio) + '</p></div>' +
+            '<ul class="tags" aria-label="Palavras-chave">' + r.tags.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
+            '<p class="closing">Esta história inspira esperança e mostra que a reconstrução é possível com apoio e determinação. Se você está passando por situação similar, saiba que não está sozinha e que ajuda está disponível: ligue <a href="tel:180">180</a>.</p>';
+        dialog._opener = opener || null;
+        if (typeof dialog.showModal === 'function') dialog.showModal(); else dialog.setAttribute('open', '');
+        dialog.scrollTop = 0;
+        if (history.replaceState) history.replaceState(null, '', '#relato-' + r.id);
+    }
+    function close() {
+        if (dialog.open) dialog.close();
+    }
+    dialog.addEventListener('close', function () {
+        if (history.replaceState) history.replaceState(null, '', location.pathname);
+        if (dialog._opener) dialog._opener.focus();
     });
-}
+    dialog.querySelector('.dialog-close').addEventListener('click', close);
+    dialog.addEventListener('click', function (e) { if (e.target === dialog) close(); });
 
-// Filter relatos
-function filterRelatos() {
-    const searchTerm = searchInput.value.toLowerCase();
-    const selectedYear = yearFilter.value;
-    const selectedRegion = regionFilter.value;
-    
-    const filtered = relatos.filter(relato => {
-        // Search filter
-        const matchesSearch = searchTerm === '' || 
-            relato.nome.toLowerCase().includes(searchTerm) ||
-            relato.cidade.toLowerCase().includes(searchTerm) ||
-            relato.profissao.toLowerCase().includes(searchTerm) ||
-            relato.tags.some(tag => tag.toLowerCase().includes(searchTerm));
-        
-        // Year filter
-        const matchesYear = selectedYear === 'all' || relato.ano.toString() === selectedYear;
-        
-        // Region filter
-        const matchesRegion = selectedRegion === 'all' || relato.regiao === selectedRegion;
-        
-        return matchesSearch && matchesYear && matchesRegion;
+    container.addEventListener('click', function (e) {
+        var b = e.target.closest('.read-more');
+        if (b) open(parseInt(b.dataset.id, 10), b);
     });
-    
-    // Update stats
-    document.getElementById('totalRelatos').textContent = filtered.length;
-    
-    renderRelatos(filtered);
-}
 
-// Open modal with detailed view
-function openModal(id) {
-    const relato = relatos.find(r => r.id === id);
-    if (!relato) return;
-    
-    modalContent.innerHTML = `
-        <h2 style="color: var(--primary-color); margin-bottom: 20px; font-family: 'Merriweather', serif;">${relato.nome}</h2>
-        
-        <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-bottom: 30px; background-color: var(--light-gray); padding: 20px; border-radius: 10px;">
-            <div style="flex: 1; min-width: 200px;">
-                <h4 style="color: var(--secondary-color); margin-bottom: 10px;"><i class="fas fa-user"></i> Informações Pessoais</h4>
-                <p><strong>Idade:</strong> ${relato.idade} anos</p>
-                <p><strong>Cidade:</strong> ${relato.cidade}</p>
-                <p><strong>Profissão:</strong> ${relato.profissao}</p>
-                <p><strong>Ano do relato:</strong> ${relato.ano}</p>
-            </div>
-            
-            <div style="flex: 1; min-width: 200px;">
-                <h4 style="color: var(--secondary-color); margin-bottom: 10px;"><i class="fas fa-exclamation-triangle"></i> Situação de Violência</h4>
-                <p><strong>Agressor:</strong> ${relato.agressor}</p>
-                <p><strong>Duração:</strong> ${relato.duracao}</p>
-                <p><strong>Região:</strong> ${relato.regiao.toUpperCase()}</p>
-            </div>
-        </div>
-        
-        <div style="margin-bottom: 30px;">
-            <h4 style="color: var(--secondary-color); margin-bottom: 15px;"><i class="fas fa-book"></i> História Completa</h4>
-            <p style="line-height: 1.8; text-align: justify;">${relato.detalhes}</p>
-        </div>
-        
-        <div style="margin-bottom: 30px; background-color: #e8f6f3; padding: 20px; border-radius: 10px; border-left: 5px solid #2ecc71;">
-            <h4 style="color: #27ae60; margin-bottom: 15px;"><i class="fas fa-seedling"></i> Processo de Superação</h4>
-            <p style="line-height: 1.8;">${relato.superacao}</p>
-        </div>
-        
-        <div style="margin-bottom: 30px; background-color: #ebf5fb; padding: 20px; border-radius: 10px; border-left: 5px solid #3498db;">
-            <h4 style="color: #2980b9; margin-bottom: 15px;"><i class="fas fa-hands-helping"></i> Rede de Apoio</h4>
-            <p style="line-height: 1.8;">${relato.apoio}</p>
-        </div>
-        
-        <div style="margin-top: 30px;">
-            <h4 style="color: var(--secondary-color); margin-bottom: 15px;"><i class="fas fa-tags"></i> Palavras-chave</h4>
-            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-                ${relato.tags.map(tag => `<span style="background-color: var(--light-color); padding: 8px 15px; border-radius: 20px; font-size: 0.9rem;">${tag}</span>`).join('')}
-            </div>
-        </div>
-        
-        <div style="margin-top: 40px; padding: 20px; background-color: #fef9e7; border-radius: 10px; text-align: center;">
-            <p style="color: #7d6608; font-style: italic;">
-                <i class="fas fa-quote-left"></i> Esta história inspira esperança e mostra que a reconstrução é possível com apoio e determinação. 
-                Se você está passando por situação similar, saiba que não está sozinha e que ajuda está disponível. 
-                <i class="fas fa-quote-right"></i>
-            </p>
-        </div>
-    `;
-    
-    modal.style.display = 'block';
-}
+    var t;
+    searchInput.addEventListener('input', function () { clearTimeout(t); t = setTimeout(filter, 120); });
+    yearFilter.addEventListener('change', filter);
+    regionFilter.addEventListener('change', filter);
+    resetFilters.addEventListener('click', function () {
+        searchInput.value = ''; yearFilter.value = 'all'; regionFilter.value = 'all';
+        filter(); searchInput.focus();
+    });
 
-// Close modal
-function closeModalFunc() {
-    modal.style.display = 'none';
-}
-
-// Event Listeners
-searchInput.addEventListener('input', filterRelatos);
-searchBtn.addEventListener('click', filterRelatos);
-yearFilter.addEventListener('change', filterRelatos);
-regionFilter.addEventListener('change', filterRelatos);
-resetFilters.addEventListener('click', () => {
-    searchInput.value = '';
-    yearFilter.value = 'all';
-    regionFilter.value = 'all';
-    filterRelatos();
-});
-
-backBtn.addEventListener('click', () => {
-    window.location.href = 'index.html';
-});
-
-closeModal.addEventListener('click', closeModalFunc);
-window.addEventListener('click', (e) => {
-    if (e.target === modal) {
-        closeModalFunc();
-    }
-});
-
-// Keyboard shortcut for back button
-document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-        closeModalFunc();
-    }
-    if (e.key === 'b' && (e.ctrlKey || e.metaKey)) {
-        e.preventDefault();
-        window.location.href = 'index.html';
-    }
-});
-
-// Initialize
-renderRelatos();
+    render(relatos);
+    var m = location.hash.match(/^#relato-(\d+)$/);
+    if (m) open(parseInt(m[1], 10));
+})();
