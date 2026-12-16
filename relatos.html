@@ -1,161 +1,163 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Histórias Inspiradoras | Notícias Positivas</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="relatos-style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Histórias de Superação | Vozes Silenciadas</title>
+  <meta name="description" content="Histórias de mulheres que venceram a violência e reconstruíram suas vidas, com a rede de apoio que fez diferença em cada caso.">
+  <meta name="theme-color" content="#f6f1eb">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/playfair.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
 </head>
 <body>
-    <!-- Header -->
-    <header class="relatos-header">
-        <div class="container">
-            <div class="header-content">
-                <h1><i class="fas fa-heart"></i> Histórias de Superação</h1>
-                <p class="subtitle">Relatos inspiradores de mulheres que venceram desafios e reconstruíram suas vidas</p>
-            </div>
-        </div>
-    </header>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3.5h3.2l1.6 4.2-2.1 1.4a11 11 0 0 0 7.2 7.2l1.4-2.1 4.2 1.6V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.1 1.5 1.5 0 0 1 5 3.5Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-door" viewBox="0 0 24 24"><path d="M14 4H6v16h8M10 12h10M17 9l3 3-3 3"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-8 8M17 14v5H5V7h5"/></symbol>
+  </svg>
 
-    <!-- Back Button -->
-    <div class="back-btn-container">
-        <button id="backBtn" class="back-btn">
-            <i class="fas fa-arrow-left"></i> Voltar ao Site Principal
-        </button>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header is-light">
+    <div class="wrap">
+      <a href="index.html" class="brand" aria-label="Vozes Silenciadas, página inicial">
+        <svg viewBox="0 0 30 20" aria-hidden="true"><rect x="0" y="8" width="2" height="4" rx="1"/><rect x="5" y="4" width="2" height="12" rx="1"/><rect x="10" y="0" width="2" height="20" rx="1"/><rect x="15" y="6" width="2" height="8" rx="1"/><rect x="20" y="9" width="2" height="2" rx="1"/><rect x="25" y="9.25" width="5" height="1.5" rx=".75"/></svg>
+        <span>Vozes Silenciadas</span>
+      </a>
+      <nav class="nav" id="menu" aria-label="Principal">
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="index.html#ajuda">Ajuda</a></li>
+          <li><a href="index.html#dados">Dados</a></li>
+          <li><a href="cassio.html">Entenda</a></li>
+          <li><a href="quiz.html">Quiz</a></li>
+          <li><a href="relatos.html" aria-current="page">Relatos</a></li>
+        </ul>
+      </nav>
+      <a class="call-btn" href="tel:180"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>Ligue 180</a>
+      <button class="menu-btn" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu"><span></span></button>
     </div>
+  </header>
 
-    <!-- Main Content -->
-    <main class="container">
-        <!-- Search and Filter Section -->
-        <section class="search-section">
-            <div class="search-box">
-                <input type="text" id="searchInput" placeholder="Buscar relatos por nome, local ou ano...">
-                <button id="searchBtn"><i class="fas fa-search"></i></button>
-            </div>
-            
-            <div class="filter-options">
-                <div class="filter-group">
-                    <label for="yearFilter">Filtrar por ano:</label>
-                    <select id="yearFilter">
-                        <option value="all">Todos os anos</option>
-                        <option value="2023">2023</option>
-                        <option value="2022">2022</option>
-                        <option value="2021">2021</option>
-                        <option value="2020">2020</option>
-                        <option value="2019">2019</option>
-                    </select>
-                </div>
-                
-                <div class="filter-group">
-                    <label for="regionFilter">Filtrar por região:</label>
-                    <select id="regionFilter">
-                        <option value="all">Todas as regiões</option>
-                        <option value="norte">Norte</option>
-                        <option value="nordeste">Nordeste</option>
-                        <option value="centro-oeste">Centro-Oeste</option>
-                        <option value="sudeste">Sudeste</option>
-                        <option value="sul">Sul</option>
-                    </select>
-                </div>
-                
-                <button id="resetFilters" class="reset-btn">Limpar Filtros</button>
-            </div>
-        </section>
+  <button class="exit" data-exit type="button" title="Sai deste site na hora e abre uma página neutra">
+    <svg class="ico" aria-hidden="true"><use href="#i-door"/></svg><span class="exit-long">Saída rápida</span><span class="exit-short" aria-hidden="true">Sair</span> <kbd>Esc</kbd>
+  </button>
 
-        <!-- Statistics -->
-        <section class="stats-section">
-            <div class="stats-grid">
-                <div class="stat-item">
-                    <div class="stat-number" id="totalRelatos">41</div>
-                    <div class="stat-label">Histórias Compartilhadas</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number">37</div>
-                    <div class="stat-label">Mulheres Reconstruíram suas Vidas</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number">39</div>
-                    <div class="stat-label">Encontraram Apoio Especializado</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number">28</div>
-                    <div class="stat-label">Viraram Empreendedoras</div>
-                </div>
-            </div>
-        </section>
+  <main id="conteudo">
+    <section class="page-head">
+      <div class="wrap">
+        <a href="index.html" class="back-link"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg>Voltar ao site principal</a>
+        <h1 data-reveal>Histórias de <em>superação</em></h1>
+        <p class="lead" data-reveal>Relatos inspiradores de mulheres que venceram desafios e reconstruíram suas vidas.</p>
 
-        <!-- Relatos Grid -->
-        <section class="relatos-grid" id="relatosContainer">
-            <!-- Relatos serão carregados via JavaScript -->
-        </section>
+        <dl class="mini-stats" data-reveal>
+          <div><dt id="totalRelatos">41</dt><dd>Histórias compartilhadas</dd></div>
+          <div><dt>37</dt><dd>Mulheres reconstruíram suas vidas</dd></div>
+          <div><dt>39</dt><dd>Encontraram apoio especializado</dd></div>
+          <div><dt>28</dt><dd>Viraram empreendedoras</dd></div>
+        </dl>
+      </div>
+    </section>
 
-        <!-- Warning Message -->
-        <div class="warning-message">
-            <i class="fas fa-exclamation-triangle"></i>
-            <p><strong>Aviso:</strong> Os nomes neste site foram alterados para proteger a identidade e segurança das mulheres. Estas histórias são baseadas em relatos reais coletados de organizações de apoio às mulheres.</p>
+    <section class="filters-bar" aria-label="Buscar e filtrar relatos">
+      <div class="wrap filters">
+        <label class="search">
+          <span class="sr-only">Buscar relatos</span>
+          <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
+          <input type="search" id="searchInput" placeholder="Buscar por nome, cidade, profissão ou tema" autocomplete="off">
+        </label>
+        <label class="select">
+          <span class="sr-only">Filtrar por ano</span>
+          <select id="yearFilter"><option value="all">Todos os anos</option></select>
+        </label>
+        <label class="select">
+          <span class="sr-only">Filtrar por região</span>
+          <select id="regionFilter">
+            <option value="all">Todas as regiões</option>
+            <option value="norte">Norte</option>
+            <option value="nordeste">Nordeste</option>
+            <option value="centro-oeste">Centro-Oeste</option>
+            <option value="sudeste">Sudeste</option>
+            <option value="sul">Sul</option>
+          </select>
+        </label>
+        <button id="resetFilters" class="reset-btn" type="button">Limpar filtros</button>
+      </div>
+    </section>
+
+    <section class="wrap relatos-list">
+      <p class="result-count" id="resultCount" aria-live="polite"></p>
+      <div class="relatos-grid" id="relatosContainer"></div>
+
+      <aside class="notice">
+        <strong>Aviso:</strong> Os nomes neste site foram alterados para proteger a identidade e segurança das mulheres. Estas histórias são baseadas em relatos reais coletados de organizações de apoio às mulheres.
+      </aside>
+    </section>
+
+    <section class="section resources">
+      <div class="wrap">
+        <span class="kicker">Recursos de apoio</span>
+        <h2 class="section-title">Onde encontrar ajuda</h2>
+        <div class="resource-grid">
+          <article><h3>Central de Atendimento</h3><p>Ligue <a href="tel:180">180</a> para receber orientação e apoio 24 horas por dia, todos os dias da semana. Também pelo WhatsApp <a href="https://wa.me/556196100180" target="_blank" rel="noopener noreferrer">(61) 9610-0180</a>.</p></article>
+          <article><h3>Abrigos especializados</h3><p>Locais seguros que oferecem acolhimento temporário, alimentação e apoio psicológico.</p></article>
+          <article><h3>Assistência jurídica</h3><p>Acesso gratuito a advogados especializados em direitos das mulheres e violência doméstica.</p></article>
+          <article><h3>Apoio psicológico</h3><p>Atendimento psicológico gratuito para processar traumas e reconstruir a autoestima. Para apoio emocional a qualquer hora, o CVV atende no <a href="tel:188">188</a>.</p></article>
         </div>
+      </div>
+    </section>
+  </main>
 
-        <!-- Resources Section -->
-        <section class="resources-section">
-            <h2><i class="fas fa-hands-helping"></i> Recursos de Apoio</h2>
-            <div class="resources-grid">
-                <div class="resource-card">
-                    <i class="fas fa-phone-alt"></i>
-                    <h3>Central de Atendimento</h3>
-                    <p>Ligue 180 para receber orientação e apoio 24 horas por dia, todos os dias da semana.</p>
-                </div>
-                <div class="resource-card">
-                    <i class="fas fa-home"></i>
-                    <h3>Abrigos Especializados</h3>
-                    <p>Locais seguros que oferecem acolhimento temporário, alimentação e apoio psicológico.</p>
-                </div>
-                <div class="resource-card">
-                    <i class="fas fa-balance-scale"></i>
-                    <h3>Assistência Jurídica</h3>
-                    <p>Acesso gratuito a advogados especializados em direitos das mulheres e violência doméstica.</p>
-                </div>
-                <div class="resource-card">
-                    <i class="fas fa-user-md"></i>
-                    <h3>Apoio Psicológico</h3>
-                    <p>Atendimento psicológico gratuito para processar traumas e reconstruir a autoestima.</p>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Footer -->
-    <footer class="relatos-footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h3><i class="fas fa-info-circle"></i> Sobre Este Site</h3>
-                    <p>Este espaço compartilha histórias inspiradoras de superação para motivar e apoiar mulheres em situações difíceis. Todas as informações são fictícias para fins de demonstração.</p>
-                </div>
-                <div class="footer-section">
-                    <h3><i class="fas fa-link"></i> Links Úteis</h3>
-                    <ul>
-                        <li><a href="https://www.gov.br/mdh/pt-br/central-de-conteudo/noticias/2022/combate-a-violencia-contra-a-mulher-saiba-como-denunciar" target="_blank">Como Denunciar</a></li>
-                        <li><a href="https://www12.senado.leg.br/institucional/omv" target="_blank">Observatório da Mulher</a></li>
-                        <li><a href="https://www.mapadoacolhimento.org/" target="_blank">Mapa do Acolhimento</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>© 2023 Histórias de Superação. Site educativo para fins de demonstração.</p>
-            </div>
+  <footer class="site-footer on-dark">
+    <div class="wrap">
+      <div class="grid">
+        <div>
+          <a href="index.html" class="brand">
+            <svg viewBox="0 0 30 20" aria-hidden="true"><rect x="0" y="8" width="2" height="4" rx="1"/><rect x="5" y="4" width="2" height="12" rx="1"/><rect x="10" y="0" width="2" height="20" rx="1"/><rect x="15" y="6" width="2" height="8" rx="1"/><rect x="20" y="9" width="2" height="2" rx="1"/><rect x="25" y="9.25" width="5" height="1.5" rx=".75"/></svg>
+            <span>Vozes Silenciadas</span>
+          </a>
+          <p>Este espaço compartilha histórias inspiradoras de superação para motivar e apoiar mulheres em situações difíceis. Todas as informações são fictícias para fins de demonstração.</p>
         </div>
-    </footer>
-
-    <!-- Modal for Detailed View -->
-    <div id="relatoModal" class="modal">
-        <div class="modal-content">
-            <span class="close-modal">&times;</span>
-            <div id="modalContent"></div>
+        <div>
+          <h4>Links úteis</h4>
+          <ul>
+            <li><a href="https://www.gov.br/pt-br/servicos/denunciar-e-buscar-ajuda-a-vitimas-de-violencia-contra-mulheres" target="_blank" rel="noopener noreferrer">Como denunciar</a></li>
+            <li><a href="https://www12.senado.leg.br/institucional/omv" target="_blank" rel="noopener noreferrer">Observatório da Mulher</a></li>
+            <li><a href="https://www.mapadoacolhimento.org/" target="_blank" rel="noopener noreferrer">Mapa do Acolhimento</a></li>
+          </ul>
         </div>
+        <div>
+          <h4>Contatos de emergência</h4>
+          <ul class="phones">
+            <li><b><a href="tel:180">180</a></b> Central de Atendimento à Mulher</li>
+            <li><b><a href="tel:190">190</a></b> Polícia Militar</li>
+            <li><b><a href="tel:188">188</a></b> CVV, apoio emocional 24h</li>
+          </ul>
+        </div>
+      </div>
+      <div class="bottom">
+        <p>© 2023–2026 Histórias de Superação. Site educativo para fins de demonstração.</p>
+        <p><a href="index.html">Voltar ao site principal</a></p>
+      </div>
     </div>
+  </footer>
 
-    <script src="relatos-script.js"></script>
+  <dialog class="relato-dialog" id="relatoModal" aria-labelledby="modalTitle">
+    <button class="dialog-close" type="button" aria-label="Fechar"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+    <div id="modalContent"></div>
+  </dialog>
+
+  <script src="assets/js/vendor/gsap.min.js" defer></script>
+  <script src="assets/js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="assets/js/base.js" defer></script>
+  <script src="relatos-script.js" defer></script>
 </body>
 </html>

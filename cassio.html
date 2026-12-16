@@ -1,309 +1,192 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Proteção para as mulheres</title>
-    <style>
-        /* ===== RESET ===== */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: "Poppins", sans-serif;
-        }
-
-        /* ===== CORES DO TEMA ===== */
-        :root {
-            --rosa-queimado: #a30052;
-            --rosa-claro: #f4c2d2;
-            --creme: #fff7fa;
-            --vinho-suave: #7a2e45;
-            --cinza-rosa: #c8a8b4;
-            --texto: #333;
-            --branco: #fff;
-        }
-
-        /* ===== BODY ===== */
-        body {
-            background: linear-gradient(135deg, var(--rosa-claro), var(--creme));
-            transition: 0.5s;
-            color: var(--texto);
-            line-height: 1.6;
-        }
-
-        /* ===== MODO ESCURO ===== */
-        .dark body {
-            background: #2a1a21;
-            color: #fff;
-        }
-
-        .dark .page-wrapper {
-            background: #3a242d;
-            color: #fff;
-        }
-
-        .dark .card {
-            background: #4a2d38;
-            border-color: #7a2e45;
-        }
-
-        /* ===== BOTÃO MODO ESCURO ===== */
-        .darkmode-btn {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            background: var(--vinho-suave);
-            color: var(--branco);
-            border: none;
-            padding: 12px;
-            border-radius: 50%;
-            cursor: pointer;
-            font-size: 20px;
-            box-shadow: 0 0 10px #0004;
-            transition: 0.3s;
-        }
-
-        .darkmode-btn:hover {
-            transform: scale(1.1);
-        }
-
-        /* ===== BOTÃO VOLTAR AO TOPO ===== */
-        .top-btn {
-            position: fixed;
-            bottom: 25px;
-            right: 25px;
-            background: var(--rosa-queimado);
-            color: var(--branco);
-            border: none;
-            padding: 14px 18px;
-            border-radius: 50%;
-            cursor: pointer;
-            font-size: 22px;
-            display: none;
-            box-shadow: 0 0 15px #0004;
-            transition: 0.3s;
-        }
-
-        .top-btn:hover {
-            background: var(--vinho-suave);
-            transform: scale(1.1);
-        }
-
-        /* ===== WRAPPER ===== */
-        .page-wrapper {
-            background: var(--branco);
-            width: 90%;
-            max-width: 1300px;
-            margin: 50px auto;
-            padding: 40px;
-            border-radius: 25px;
-            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.15);
-            transition: 0.5s;
-        }
-
-        /* ===== HEADER ===== */
-        header {
-            text-align: center;
-        }
-
-        header h1 {
-            font-size: 2.6rem;
-            color: var(--rosa-queimado);
-            margin-bottom: 15px;
-        }
-
-        /* ===== GRID / CONTAINER ===== */
-        .container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
-            margin-top: 40px;
-        }
-
-        /* ===== CARDS ===== */
-        .card {
-            background: var(--branco);
-            padding: 25px;
-            border-radius: 18px;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
-            transition: 0.3s;
-            position: relative;
-            overflow: hidden;
-            border-top: 5px solid var(--rosa-queimado);
-        }
-
-        .card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-        }
-
-        .card h2,
-        .card h3 {
-            color: var(--rosa-queimado);
-            margin-bottom: 10px;
-        }
-
-        .card p {
-            color: var(--texto);
-        }
-
-        /* ===== BOTÕES ===== */
-        .btn {
-            background: var(--rosa-queimado);
-            color: var(--branco);
-            padding: 12px 25px;
-            border-radius: 8px;
-            font-weight: 600;
-            text-align: center;
-            transition: 0.3s;
-            cursor: pointer;
-            display: inline-block;
-        }
-
-        .btn:hover {
-            background: #79003a;
-            transform: scale(1.05);
-        }
-
-        /* ===== SEÇÃO “VOCÊ NÃO ESTÁ SOZINHA” ===== */
-        .apoio {
-            text-align: center;
-            padding: 50px 20px;
-            background: var(--rosa-claro);
-            border-radius: 20px;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
-            margin: 50px 0;
-        }
-
-        .apoio h2 {
-            color: var(--rosa-queimado);
-            margin-bottom: 15px;
-        }
-
-        .apoio p {
-            font-size: 1.2rem;
-            margin-bottom: 25px;
-        }
-
-        .apoio-btn {
-            background: var(--rosa-queimado);
-            color: var(--branco);
-            padding: 14px 30px;
-            border-radius: 50px;
-            font-size: 1.1rem;
-            font-weight: 600;
-            transition: 0.3s;
-            cursor: pointer;
-        }
-
-        .apoio-btn:hover {
-            background: #79003a;
-            transform: scale(1.07);
-        }
-
-        /* ===== RESPONSIVO ===== */
-        @media (max-width: 768px) {
-            .container {
-                grid-template-columns: 1fr;
-                gap: 20px;
-            }
-
-            .apoio {
-                padding: 40px 15px;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proteção para as mulheres | Entenda o feminicídio | Vozes Silenciadas</title>
+  <meta name="description" content="O que é feminicídio, por que acontece, tipos e formas de violência, o ciclo da violência e as leis brasileiras, da Lei Maria da Penha à Lei 14.994/2024.">
+  <meta name="theme-color" content="#f6f1eb">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/playfair.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{if(localStorage.getItem('vs-tema')==='escuro')document.documentElement.classList.add('dark')}catch(e){}</script>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
 </head>
-
 <body>
-    <!-- BOTÃO MODO ESCURO -->
-    <button class="darkmode-btn" onclick="document.body.classList.toggle('dark')">🌓</button>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3.5h3.2l1.6 4.2-2.1 1.4a11 11 0 0 0 7.2 7.2l1.4-2.1 4.2 1.6V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.1 1.5 1.5 0 0 1 5 3.5Z"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-door" viewBox="0 0 24 24"><path d="M14 4H6v16h8M10 12h10M17 9l3 3-3 3"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10Z"/></symbol>
+  </svg>
 
-    <!-- BOTÃO VOLTAR AO TOPO -->
-    <button class="top-btn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' });">⬆</button>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
-    <!-- WRAPPER -->
-    <div class="page-wrapper">
-        <header>
-            <h1>Feminicídio</h1>
-
-            <h2>O que é feminicídio?</h2>
-            <p>Feminicídio é o assassinato de uma mulher pelo fato de ela ser mulher. Ou seja, é um crime motivado por violência de gênero.</p>
-
-            <h2>Por que há Feminicídio?</h2>
-            <p>Essa resposta está ligada à combinação de fatores históricos, culturais e sociais que tornam o machismo uma característica estrutural da sociedade brasileira. Somos um país patriarcal, que desvaloriza mulheres, as considera propriedades dos homens e normaliza todo tipo de violência cometida contra mulheres, especialmente no ambiente doméstico. Violência doméstica e feminicídio são motivados por questões de poder e controle, e pela misoginia que perpetua a ideia da supremacia dos homens.</p>
-            <p>A desigualdade de gênero normalizada autoriza socialmente a subjugação das mulheres, que são controladas. Quando ousam se posicionar e enfrentar as violências, recebem respostas agressivas por parte dos homens que muitas vezes culminam no feminicídio. Mas o feminicídio não está necessariamente ligado à reação das mulheres. Mesmo as que nunca se levantam contra seus agressores são assassinadas.</p>
-            <p>Ausência ou ineficácia de políticas públicas para enfrentar essa situação, desde o apoio às vítimas até a efetiva punição aos agressores, tornam o cenário ainda mais complexo.</p>
-
-            <h2>Tipos de feminicídio</h2>
-            <div class="container">
-                <div class="card">
-                    <h3>Íntimo e Familiar</h3>
-                    <p>Cometido pelo companheiro ou ex-companheiro da vítima, ou dentro do círculo familiar por parentes ou amigos próximos. Inclui o crime de honra em alguns países.</p>
-                </div>
-                <div class="card">
-                    <h3>Feminicídio Racial</h3>
-                    <p>Ocorre principalmente em guerras, quando mulheres de uma etnia ou grupo específico são alvo de violência, incluindo violência sexual por soldados.</p>
-                </div>
-                <div class="card">
-                    <h3>Feminicídio em Série</h3>
-                    <p>Quando um homem mata várias mulheres para obter prazer sexual, geralmente cometido por psicopatas com falta de empatia.</p>
-                </div>
-                <div class="card">
-                    <h3>Violência Física</h3>
-                    <p>Inclui espancamentos, estrangulamento, queimaduras, tortura e qualquer conduta que afete a integridade física da mulher.</p>
-                </div>
-                <div class="card">
-                    <h3>Violência Psicológica</h3>
-                    <p>Ameaças, constrangimento, humilhação, manipulação, isolamento, perseguição e insultos que afetam a autoestima.</p>
-                </div>
-                <div class="card">
-                    <h3>Violência Sexual</h3>
-                    <p>Forçar relações sexuais, impedir uso de contraceptivos, matrimônio forçado, gravidez não consentida.</p>
-                </div>
-                <div class="card">
-                    <h3>Violência Patrimonial</h3>
-                    <p>Controlar dinheiro, reter ou destruir bens, documentos, estelionato ou furto de objetos da mulher.</p>
-                </div>
-                <div class="card">
-                    <h3>Violência Moral</h3>
-                    <p>Calúnia, difamação ou injúria, como acusar a mulher de traição ou expor sua vida íntima.</p>
-                </div>
-            </div>
-
-            <h2>O processo que envolve a violência contra a mulher</h2>
-            <p><strong>Fase 1 – Tensão:</strong> Os primeiros sinais de abuso começam a surgir. A mulher tenta evitar conflitos e explicar o comportamento agressivo do parceiro.</p>
-            <p><strong>Fase 2 – Agressão:</strong> A violência se concretiza. O agressor distorce a realidade para manter o controle.</p>
-            <p><strong>Fase 3 – Arrependimento:</strong> O agressor pede desculpas e a vítima, fragilizada, acredita que ele pode mudar, permanecendo na relação.</p>
-
-            <h2>Feminicídio no Brasil</h2>
-            <p>O Brasil tem histórico de violência contra mulheres e é o 5º país que mais mata mulheres no mundo. A origem desta violência está ligada à colonização e à formação histórica do país.</p>
-
-            <h2>Dados de feminicídio no Brasil</h2>
-            <p>Em 2018 foram registrados 1.173 casos de feminicídio. As maiores taxas estão em Roraima e as menores em São Paulo. Denúncias pelo 180 têm aumentado anualmente, de 11.263 em 2018 para 17.836 em 2019.</p>
-
-            <h2>Leis contra o feminicídio</h2>
-            <p><strong>1983:</strong> Tentativa de feminicídio contra Maria da Penha.</p>
-            <p><strong>2001:</strong> Brasil condenado pela CIDH.</p>
-            <p><strong>2006:</strong> Lei Maria da Penha (Lei 11.340/06).</p>
-            <p><strong>2015:</strong> Lei do Feminicídio (Lei 13.104/15).</p>
-            <p><strong>2024:</strong> Lei 14.994, que amplia pena máxima de 30 para 40 anos.</p>
-
-            <h2>Lei Maria da Penha</h2>
-            <p>Maria da Penha Maia Fernandes se tornou símbolo da luta contra violência doméstica no Brasil, inspirando medidas de proteção e a criação de delegacias especializadas.</p>
-
-        </header>
+  <header class="site-header is-light">
+    <div class="wrap">
+      <a href="index.html" class="brand" aria-label="Vozes Silenciadas, página inicial">
+        <svg viewBox="0 0 30 20" aria-hidden="true"><rect x="0" y="8" width="2" height="4" rx="1"/><rect x="5" y="4" width="2" height="12" rx="1"/><rect x="10" y="0" width="2" height="20" rx="1"/><rect x="15" y="6" width="2" height="8" rx="1"/><rect x="20" y="9" width="2" height="2" rx="1"/><rect x="25" y="9.25" width="5" height="1.5" rx=".75"/></svg>
+        <span>Vozes Silenciadas</span>
+      </a>
+      <nav class="nav" id="menu" aria-label="Principal">
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="index.html#ajuda">Ajuda</a></li>
+          <li><a href="index.html#dados">Dados</a></li>
+          <li><a href="cassio.html" aria-current="page">Entenda</a></li>
+          <li><a href="quiz.html">Quiz</a></li>
+          <li><a href="relatos.html">Relatos</a></li>
+        </ul>
+      </nav>
+      <a class="call-btn" href="tel:180"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>Ligue 180</a>
+      <button class="menu-btn" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu"><span></span></button>
     </div>
+  </header>
 
-    <script>
-        // Mostrar botão voltar ao topo
-        const topBtn = document.querySelector('.top-btn');
-        window.addEventListener('scroll', () => {
-            topBtn.style.display = window.scrollY > 300 ? 'block' : 'none';
-        });
-    </script>
+  <button class="exit" data-exit type="button" title="Sai deste site na hora e abre uma página neutra">
+    <svg class="ico" aria-hidden="true"><use href="#i-door"/></svg><span class="exit-long">Saída rápida</span><span class="exit-short" aria-hidden="true">Sair</span> <kbd>Esc</kbd>
+  </button>
+  <button class="to-top" type="button" aria-label="Voltar ao topo"><svg class="ico" aria-hidden="true"><use href="#i-up"/></svg></button>
+
+  <main id="conteudo">
+    <section class="page-head">
+      <div class="wrap">
+        <a href="index.html" class="back-link"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg>Voltar ao site principal</a>
+        <h1 data-reveal>Feminicídio</h1>
+        <p class="lead" data-reveal>O que é, por que acontece, como a violência se manifesta e o que diz a lei brasileira.</p>
+        <button class="theme-btn" type="button" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg><span>Modo escuro</span></button>
+      </div>
+    </section>
+
+    <div class="wrap read-layout">
+      <nav class="toc" aria-label="Nesta página">
+        <p>Nesta página</p>
+        <ol>
+          <li><a href="#o-que-e">O que é feminicídio?</a></li>
+          <li><a href="#por-que">Por que há feminicídio?</a></li>
+          <li><a href="#tipos">Tipos de feminicídio</a></li>
+          <li><a href="#processo">O processo da violência</a></li>
+          <li><a href="#brasil">Feminicídio no Brasil</a></li>
+          <li><a href="#leis">Leis contra o feminicídio</a></li>
+          <li><a href="#maria-da-penha">Lei Maria da Penha</a></li>
+        </ol>
+      </nav>
+
+      <article class="chapters">
+        <section class="chapter" id="o-que-e">
+          <h2 data-reveal>O que é feminicídio?</h2>
+          <div class="prose"><p data-reveal>Feminicídio é o assassinato de uma mulher pelo fato de ela ser mulher. Ou seja, é um crime motivado por violência de gênero.</p></div>
+        </section>
+
+        <section class="chapter" id="por-que">
+          <h2 data-reveal>Por que há feminicídio?</h2>
+          <div class="prose">
+            <p data-reveal>Essa resposta está ligada à combinação de fatores históricos, culturais e sociais que tornam o machismo uma característica estrutural da sociedade brasileira. Somos um país patriarcal, que desvaloriza mulheres, as considera propriedades dos homens e normaliza todo tipo de violência cometida contra mulheres, especialmente no ambiente doméstico. Violência doméstica e feminicídio são motivados por questões de poder e controle, e pela misoginia que perpetua a ideia da supremacia dos homens.</p>
+            <p data-reveal>A desigualdade de gênero normalizada autoriza socialmente a subjugação das mulheres, que são controladas. Quando ousam se posicionar e enfrentar as violências, recebem respostas agressivas por parte dos homens que muitas vezes culminam no feminicídio. Mas o feminicídio não está necessariamente ligado à reação das mulheres. Mesmo as que nunca se levantam contra seus agressores são assassinadas.</p>
+            <p data-reveal>Ausência ou ineficácia de políticas públicas para enfrentar essa situação, desde o apoio às vítimas até a efetiva punição aos agressores, tornam o cenário ainda mais complexo.</p>
+          </div>
+        </section>
+
+        <section class="chapter" id="tipos">
+          <h2 data-reveal>Tipos de feminicídio</h2>
+          <div class="type-grid">
+            <article data-reveal><h4>Íntimo e Familiar</h4><p>Cometido pelo companheiro ou ex-companheiro da vítima, ou dentro do círculo familiar por parentes ou amigos próximos. Inclui o crime de honra em alguns países.</p></article>
+            <article data-reveal><h4>Feminicídio Racial</h4><p>Ocorre principalmente em guerras, quando mulheres de uma etnia ou grupo específico são alvo de violência, incluindo violência sexual por soldados.</p></article>
+            <article data-reveal><h4>Feminicídio em Série</h4><p>Quando um homem mata várias mulheres para obter prazer sexual, geralmente cometido por psicopatas com falta de empatia.</p></article>
+          </div>
+          <h3 class="sub" data-reveal>Formas de violência</h3>
+          <div class="type-grid">
+            <article data-reveal><h4>Violência Física</h4><p>Inclui espancamentos, estrangulamento, queimaduras, tortura e qualquer conduta que afete a integridade física da mulher.</p></article>
+            <article data-reveal><h4>Violência Psicológica</h4><p>Ameaças, constrangimento, humilhação, manipulação, isolamento, perseguição e insultos que afetam a autoestima.</p></article>
+            <article data-reveal><h4>Violência Sexual</h4><p>Forçar relações sexuais, impedir uso de contraceptivos, matrimônio forçado, gravidez não consentida.</p></article>
+            <article data-reveal><h4>Violência Patrimonial</h4><p>Controlar dinheiro, reter ou destruir bens, documentos, estelionato ou furto de objetos da mulher.</p></article>
+            <article data-reveal><h4>Violência Moral</h4><p>Calúnia, difamação ou injúria, como acusar a mulher de traição ou expor sua vida íntima.</p></article>
+          </div>
+        </section>
+
+        <section class="chapter" id="processo">
+          <h2 data-reveal>O processo que envolve a violência contra a mulher</h2>
+          <ol class="cycle">
+            <li data-reveal><h4>Tensão</h4><p>Os primeiros sinais de abuso começam a surgir. A mulher tenta evitar conflitos e explicar o comportamento agressivo do parceiro.</p></li>
+            <li data-reveal><h4>Agressão</h4><p>A violência se concretiza. O agressor distorce a realidade para manter o controle.</p></li>
+            <li data-reveal><h4>Arrependimento</h4><p>O agressor pede desculpas e a vítima, fragilizada, acredita que ele pode mudar, permanecendo na relação.</p></li>
+          </ol>
+          <p class="cycle-note" data-reveal>Reconheceu esse ciclo? Ligue <a href="tel:180">180</a>. O atendimento é gratuito, sigiloso e funciona 24 horas.</p>
+        </section>
+
+        <section class="chapter" id="brasil">
+          <h2 data-reveal>Feminicídio no Brasil</h2>
+          <div class="prose">
+            <p data-reveal>O Brasil tem histórico de violência contra mulheres e é o 5º país que mais mata mulheres no mundo. A origem desta violência está ligada à colonização e à formação histórica do país.</p>
+          </div>
+          <h3 class="sub" data-reveal>Dados de feminicídio no Brasil</h3>
+          <div class="prose">
+            <p data-reveal>Em 2018 foram registrados 1.173 casos de feminicídio. As maiores taxas estão em Roraima e as menores em São Paulo. Denúncias pelo 180 têm aumentado anualmente, de 11.263 em 2018 para 17.836 em 2019.</p>
+          </div>
+          <p class="callout" data-reveal>Dados mais recentes: o Brasil registrou 1.568 vítimas de feminicídio em 2025, o maior número desde a criação da lei. <a href="index.html#dados">Ver gráficos e fontes</a></p>
+        </section>
+
+        <section class="chapter" id="leis">
+          <h2 data-reveal>Leis contra o feminicídio</h2>
+          <ol class="timeline">
+            <li data-reveal><time>1983</time><p>Tentativa de feminicídio contra Maria da Penha.</p></li>
+            <li data-reveal><time>2001</time><p>Brasil condenado pela CIDH.</p></li>
+            <li data-reveal><time>2006</time><p>Lei Maria da Penha (Lei 11.340/06).</p></li>
+            <li data-reveal><time>2015</time><p>Lei do Feminicídio (Lei 13.104/15).</p></li>
+            <li data-reveal><time>2024</time><p>Lei 14.994, que amplia pena máxima de 30 para 40 anos.</p></li>
+          </ol>
+        </section>
+
+        <section class="chapter" id="maria-da-penha">
+          <h2 data-reveal>Lei Maria da Penha</h2>
+          <div class="prose">
+            <p data-reveal>Maria da Penha Maia Fernandes se tornou símbolo da luta contra violência doméstica no Brasil, inspirando medidas de proteção e a criação de delegacias especializadas.</p>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer on-dark">
+    <div class="wrap">
+      <div class="grid">
+        <div>
+          <a href="index.html" class="brand">
+            <svg viewBox="0 0 30 20" aria-hidden="true"><rect x="0" y="8" width="2" height="4" rx="1"/><rect x="5" y="4" width="2" height="12" rx="1"/><rect x="10" y="0" width="2" height="20" rx="1"/><rect x="15" y="6" width="2" height="8" rx="1"/><rect x="20" y="9" width="2" height="2" rx="1"/><rect x="25" y="9.25" width="5" height="1.5" rx=".75"/></svg>
+            <span>Vozes Silenciadas</span>
+          </a>
+          <p>Plataforma interativa dedicada à conscientização, informação e combate ao feminicídio no Brasil.</p>
+        </div>
+        <div>
+          <h4>Continue</h4>
+          <ul>
+            <li><a href="index.html#dados">Dados e estatísticas</a></li>
+            <li><a href="quiz.html">Teste de conhecimento</a></li>
+            <li><a href="relatos.html">Relatos</a></li>
+            <li><a href="index.html#guia">Guia rápido de proteção</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contatos de emergência</h4>
+          <ul class="phones">
+            <li><b><a href="tel:180">180</a></b> Central de Atendimento à Mulher</li>
+            <li><b><a href="tel:190">190</a></b> Polícia Militar</li>
+            <li><b><a href="tel:188">188</a></b> CVV, apoio emocional 24h</li>
+          </ul>
+        </div>
+      </div>
+      <div class="bottom">
+        <p>© 2023–2026 Vozes Silenciadas. Site desenvolvido para fins educativos e de conscientização.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/vendor/gsap.min.js" defer></script>
+  <script src="assets/js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="assets/js/base.js" defer></script>
+  <script src="assets/js/entenda.js" defer></script>
 </body>
-
 </html>

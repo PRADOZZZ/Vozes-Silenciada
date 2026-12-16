@@ -1,412 +1,366 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vozes Silenciadas | Combate ao Feminicídio</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vozes Silenciadas | Combate ao Feminicídio</title>
+  <meta name="description" content="Plataforma de conscientização, informação e ação no combate ao feminicídio no Brasil: dados atualizados, apoio, guia de proteção e relatos.">
+  <meta name="theme-color" content="#26122e">
+  <meta name="referrer" content="no-referrer">
+  <meta property="og:title" content="Vozes Silenciadas | Combate ao Feminicídio">
+  <meta property="og:description" content="Dados, apoio e caminhos de denúncia e proteção. Em perigo? Ligue 180 ou 190.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/playfair.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/home.css">
 </head>
 <body>
-    <!-- Exit Button -->
-    <button class="exit-btn" id="exitBtn" title="Saída Rápida">
-        <i class="fas fa-door-open"></i>
-    </button>
-    
-    <!-- Header -->
-    <header id="header">
-        <div class="container header-container">
-            <a href="#" class="logo">
-                <i class="fas fa-hand-holding-heart"></i>
-                Vozes Silenciadas
-            </a>
-            
-            <nav>
-                <ul>
-                    <li><a href="#home">Início</a></li>
-                    <li><a href="#emergency">Ajuda</a></li>
-                    <li><a href="#about">Sobre</a></li>
-                    <li><a href="#stats">Dados</a></li>
-                    <li><a href="#quiz">Teste</a></li>
-                    <li><a href="#support">Apoio</a></li>
-                    <li><a href="#relatos">Relatos</a></li>
-                </ul>
-            </nav>
-            
-            <button class="help-btn" id="helpBtn">
-                <i class="fas fa-phone-alt"></i>
-                Ligue 180
-            </button>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3.5h3.2l1.6 4.2-2.1 1.4a11 11 0 0 0 7.2 7.2l1.4-2.1 4.2 1.6V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.1 1.5 1.5 0 0 1 5 3.5Z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 19.5 5.3 16A8 8 0 1 1 8 18.7Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5.5c0 4.4 3 8 7 9.5 4-1.5 7-5.1 7-9.5V6Z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+    <symbol id="i-door" viewBox="0 0 24 24"><path d="M14 4H6v16h8M10 12h10M17 9l3 3-3 3"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-8 8M17 14v5H5V7h5"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4.5h-4.5"/></symbol>
+  </svg>
+
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a href="#home" class="brand" aria-label="Vozes Silenciadas, início">
+        <svg viewBox="0 0 30 20" aria-hidden="true"><rect x="0" y="8" width="2" height="4" rx="1"/><rect x="5" y="4" width="2" height="12" rx="1"/><rect x="10" y="0" width="2" height="20" rx="1"/><rect x="15" y="6" width="2" height="8" rx="1"/><rect x="20" y="9" width="2" height="2" rx="1"/><rect x="25" y="9.25" width="5" height="1.5" rx=".75"/></svg>
+        <span>Vozes Silenciadas</span>
+      </a>
+      <nav class="nav" id="menu" aria-label="Principal">
+        <ul>
+          <li><a href="#home">Início</a></li>
+          <li><a href="#ajuda">Ajuda</a></li>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#dados">Dados</a></li>
+          <li><a href="cassio.html">Entenda</a></li>
+          <li><a href="#teste">Teste</a></li>
+          <li><a href="#apoio">Apoio</a></li>
+          <li><a href="#relatos">Relatos</a></li>
+        </ul>
+      </nav>
+      <a class="call-btn" href="tel:180"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>Ligue 180</a>
+      <button class="menu-btn" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu"><span></span></button>
+    </div>
+  </header>
+
+  <button class="exit" data-exit type="button" title="Sai deste site na hora e abre uma página neutra">
+    <svg class="ico" aria-hidden="true"><use href="#i-door"/></svg><span class="exit-long">Saída rápida</span><span class="exit-short" aria-hidden="true">Sair</span> <kbd>Esc</kbd>
+  </button>
+
+  <main id="conteudo">
+    <!-- Abertura -->
+    <section class="hero on-dark" id="home">
+      <div class="wrap hero-inner">
+        <span class="kicker">Combate ao feminicídio no Brasil</span>
+        <h1>Por todas as vozes que foram <em>caladas</em></h1>
+        <p class="hero-text">Uma plataforma interativa para conscientização, informação e ação no combate ao feminicídio no Brasil. Aqui você encontra dados, apoio e recursos para se proteger ou ajudar alguém.</p>
+        <div class="hero-actions">
+          <a href="#sobre" class="btn btn-light">Saiba mais</a>
+          <a href="#ajuda" class="btn btn-alert">Preciso de ajuda</a>
+          <a href="#relatos" class="btn btn-ghost">Relatos <svg class="ico ico-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
-    </header>
-    
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-        <div class="hero-content">
-            <h1>Por todas as vozes que foram caladas</h1>
-            <p>Uma plataforma interativa para conscientização, informação e ação no combate ao feminicídio no Brasil. Aqui você encontra dados, apoio e recursos para se proteger ou ajudar alguém.</p>
-            <div class="hero-buttons">
-                <a href="#about" class="btn btn-primary">
-                    Saiba Mais
-                </a>
-                <a href="#emergency" class="btn btn-secondary">
-                    Preciso de Ajuda
-                </a>
-                <a href="#relatos" class="btn btn-primary">
-                    Relatos
-                </a>
-            </div>
-        </div>
+      </div>
+      <figure class="voice">
+        <svg class="voice-svg" viewBox="0 0 1568 120" preserveAspectRatio="none" role="img" aria-labelledby="voice-cap">
+          <path class="voice-path" d=""/>
+        </svg>
+        <figcaption id="voice-cap" class="wrap">
+          Cada traço desta linha é uma mulher morta por feminicídio no Brasil em 2025: <strong>1.568</strong>.
+        </figcaption>
+      </figure>
     </section>
-    
-    <!-- Emergency Section -->
-    <section class="emergency-section" id="emergency">
-        <div class="container">
-            <div class="emergency-container">
-                <div class="emergency-header">
-                    <i class="fas fa-exclamation-triangle"></i>
-                    <h2>Você está em perigo? Use uma das opções abaixo imediatamente</h2>
-                </div>
-                
-                <div class="emergency-options">
-                    <div class="emergency-option">
-                        <i class="fas fa-phone-alt"></i>
-                        <h3>Ligue 180</h3>
-                        <p>Central de Atendimento à Mulher - Funciona 24h, todos os dias, de qualquer lugar do Brasil</p>
-                        <a href="tel:180" class="emergency-btn">
-                            <i class="fas fa-phone-alt"></i> Ligar Agora
-                        </a>
-                    </div>
-                    
-                    <div class="emergency-option">
-                        <i class="fas fa-shield-alt"></i>
-                        <h3>Guia Rápido de Proteção</h3>
-                        <p>Passos essenciais para se proteger em situações de risco iminente</p>
-                        <a href="#guide" class="emergency-btn">
-                            <i class="fas fa-book"></i> Ver Guia
-                        </a>
-                    </div>
-                    
-                    <div class="emergency-option">
-                        <i class="fas fa-map-marker-alt"></i>
-                        <h3>Encontre Ajuda Próxima</h3>
-                        <p>Localize delegacias da mulher, abrigos e serviços de apoio na sua região</p>
-                        <button class="emergency-btn" id="findHelpBtn">
-                            <i class="fas fa-search"></i> Buscar Ajuda
-                        </button>
-                    </div>
-                </div>
-                
-                <p style="text-align: center; color: var(--medium-gray); font-size: 0.95rem;">
-                    <i class="fas fa-lock" style="margin-right: 5px;"></i> 
-                    Esta página possui um botão de "Saída Rápida" no canto inferior direito para sua segurança.
-                </p>
-            </div>
+
+    <!-- Ajuda imediata -->
+    <section class="section emergency" id="ajuda">
+      <div class="wrap">
+        <div class="emergency-head" data-reveal>
+          <span class="kicker kicker-alert">Ajuda imediata</span>
+          <h2 class="section-title">Você está em perigo? Use uma das opções abaixo <em>imediatamente</em></h2>
         </div>
+
+        <div class="help-grid">
+          <article class="help help-main" data-reveal>
+            <h3>Ligue 180</h3>
+            <p>Central de Atendimento à Mulher. Funciona 24h, todos os dias, de qualquer lugar do Brasil. A ligação é gratuita e a denúncia pode ser anônima.</p>
+            <div class="help-actions">
+              <a href="tel:180" class="btn btn-alert"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>Ligar agora</a>
+              <a href="https://wa.me/556196100180" class="btn btn-ghost" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp (61) 9610-0180</a>
+            </div>
+            <p class="help-note">Risco de vida agora? Ligue <a href="tel:190"><strong>190</strong></a>, Polícia Militar.</p>
+          </article>
+
+          <article class="help" data-reveal>
+            <svg class="ico help-ico" aria-hidden="true"><use href="#i-shield"/></svg>
+            <h3>Guia rápido de proteção</h3>
+            <p>Passos essenciais para se proteger em situações de risco iminente.</p>
+            <a href="#guia" class="text-link">Ver guia <svg class="ico ico-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </article>
+
+          <article class="help" data-reveal>
+            <svg class="ico help-ico" aria-hidden="true"><use href="#i-pin"/></svg>
+            <h3>Encontre ajuda próxima</h3>
+            <p>Localize delegacias da mulher, abrigos e serviços de apoio na sua região.</p>
+            <ul class="link-list">
+              <li><a href="https://www.google.com/maps/search/delegacia+da+mulher" target="_blank" rel="noopener noreferrer">Delegacias da mulher no mapa <svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></a></li>
+              <li><a href="https://www.gov.br/pt-br/servicos/denunciar-e-buscar-ajuda-a-vitimas-de-violencia-contra-mulheres" target="_blank" rel="noopener noreferrer">Como denunciar e buscar ajuda (gov.br) <svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></a></li>
+              <li><a href="https://www.mapadoacolhimento.org/" target="_blank" rel="noopener noreferrer">Mapa do Acolhimento <svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></a></li>
+            </ul>
+          </article>
+        </div>
+
+        <p class="safety-note" data-reveal>
+          Esta página tem um botão de <strong>Saída rápida</strong> no canto inferior direito, e a tecla <kbd>Esc</kbd> faz o mesmo: o site some na hora e abre uma página neutra. Se alguém pode ver seu celular ou computador, prefira navegar em uma aba anônima.
+        </p>
+      </div>
     </section>
-    
-    <!-- About Section -->
-    <section class="about-section" id="about">
-        <div class="container">
-            <div class="section-header">
-                <h2>Sobre o Projeto</h2>
-                <p>"Vozes Silenciadas" é uma plataforma interativa que reúne dados, gráficos, relatos e informações essenciais para conscientizar e capacitar a sociedade na luta contra o feminicídio.</p>
-            </div>
-            
-            <div class="about-content">
-                <div class="about-text">
-                    <h3>Nossa Missão</h3>
-                    <p>O feminicídio é a expressão máxima da violência de gênero, e combater essa realidade exige informação, empatia e ação coletiva. Esta plataforma nasceu da urgência de dar voz às estatísticas e transformar dados em ferramentas de mudança.</p>
-                    <p>Aqui, cada número tem um rosto, cada gráfico conta uma história, e cada informação pode ser a diferença entre a vida e a morte. Nosso objetivo é empoderar mulheres com conhecimento, sensibilizar a sociedade e oferecer caminhos concretos de denúncia e proteção.</p>
-                    <p>Acreditamos que a informação salva vidas, e que juntas podemos construir um futuro onde nenhuma voz precisa ser silenciada.</p>
-                </div>
-                
-                <div class="about-visual">
-                    <div style="width: 100%; height: 300px; background-color: var(--light-purple); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem;">
-                        <i class="fas fa-female" style="font-size: 5rem; opacity: 0.7;"></i>
-                    </div>
-                </div>
-            </div>
+
+    <!-- Sobre -->
+    <section class="section about" id="sobre">
+      <div class="wrap">
+        <span class="kicker" data-reveal>Sobre o projeto</span>
+        <p class="about-intro" data-reveal>“Vozes Silenciadas” é uma plataforma interativa que reúne dados, gráficos, relatos e informações essenciais para conscientizar e capacitar a sociedade na luta contra o feminicídio.</p>
+        <div class="about-grid">
+          <blockquote class="about-quote" data-reveal>
+            Aqui, cada número tem um rosto, cada gráfico conta uma história.
+          </blockquote>
+          <div class="about-text" data-reveal>
+            <h2>Nossa missão</h2>
+            <p>O feminicídio é a expressão máxima da violência de gênero, e combater essa realidade exige informação, empatia e ação coletiva. Esta plataforma nasceu da urgência de dar voz às estatísticas e transformar dados em ferramentas de mudança.</p>
+            <p>Aqui, cada número tem um rosto, cada gráfico conta uma história, e cada informação pode ser a diferença entre a vida e a morte. Nosso objetivo é empoderar mulheres com conhecimento, sensibilizar a sociedade e oferecer caminhos concretos de denúncia e proteção.</p>
+            <p>Acreditamos que a informação salva vidas, e que juntas podemos construir um futuro onde nenhuma voz precisa ser silenciada.</p>
+            <a href="cassio.html" class="text-link">Entenda o que é feminicídio, os tipos de violência e as leis <svg class="ico ico-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
         </div>
+      </div>
     </section>
-    
-    <!-- Stats Section -->
-    <section class="stats-section" id="stats">
-        <div class="container">
-            <div class="section-header">
-                <h2>Dados Impactantes</h2>
-                <p>Os números do feminicídio no Brasil revelam uma realidade alarmante que exige atenção e ação imediata</p>
-            </div>
-            
-            <div class="stats-container">
-                <div class="stat-card">
-                    <div class="stat-number" id="stat1">5</div>
-                    <div class="stat-desc">mulheres assassinadas por feminicídio por dia no Brasil</div>
-                    <div class="stat-source">Fonte: FBSP - Fórum Brasileiro de Segurança Pública (2022)</div>
-                </div>
-                
-                <div class="stat-card">
-                    <div class="stat-number" id="stat2">51%</div>
-                    <div class="stat-desc">dos casos de feminicídio ocorrem dentro da própria casa</div>
-                    <div class="stat-source">Fonte: IPEA - Instituto de Pesquisa Econômica Aplicada</div>
-                </div>
-                
-                <div class="stat-card">
-                    <div class="stat-number" id="stat3">63%</div>
-                    <div class="stat-desc">das vítimas já haviam sofrido violência doméstica anteriormente</div>
-                    <div class="stat-source">Fonte: Ministério da Mulher, Família e Direitos Humanos</div>
-                </div>
-            </div>
+
+    <!-- Dados -->
+    <section class="section stats" id="dados">
+      <div class="wrap">
+        <div data-reveal>
+          <span class="kicker">Dados</span>
+          <h2 class="section-title">Dados impactantes</h2>
+          <p class="lead">Os números do feminicídio no Brasil revelam uma realidade alarmante que exige atenção e ação imediata.</p>
         </div>
+
+        <div class="stat-row">
+          <div class="stat" data-reveal>
+            <p class="stat-num"><span data-count="4.3" data-decimals="1">4,3</span></p>
+            <p class="stat-desc">mulheres mortas por feminicídio por dia no Brasil em 2025</p>
+            <p class="source">1.568 vítimas no ano. Fonte: FBSP, 2026</p>
+          </div>
+          <div class="stat" data-reveal>
+            <p class="stat-num"><span data-count="66.3" data-decimals="1">66,3</span>%</p>
+            <p class="stat-desc">dos feminicídios acontecem dentro da casa da vítima</p>
+            <p class="source">Média de 2021 a 2024. Fonte: FBSP, 2026</p>
+          </div>
+          <div class="stat" data-reveal>
+            <p class="stat-num"><span data-count="80.7" data-decimals="1">80,7</span>%</p>
+            <p class="stat-desc">das vítimas foram mortas pelo companheiro ou ex-companheiro</p>
+            <p class="source">Média de 2021 a 2024. Fonte: FBSP, 2026</p>
+          </div>
+        </div>
+
+        <div class="charts">
+          <figure class="chart chart-years" data-reveal>
+            <figcaption>
+              <h3>Evolução anual do feminicídio</h3>
+              <p class="source">Vítimas por ano no Brasil desde a Lei do Feminicídio (2015). O ano de 2015 é parcial: a lei entrou em vigor em março.</p>
+            </figcaption>
+            <div class="bars" id="yearChart" role="img" aria-label="Vítimas de feminicídio por ano: 2015, 449; 2016, 929; 2017, 1.075; 2018, 1.229; 2019, 1.330; 2020, 1.354; 2021, 1.347; 2022, 1.455; 2023, 1.475; 2024, 1.492; 2025, 1.568."></div>
+          </figure>
+
+          <figure class="chart chart-age" data-reveal>
+            <figcaption>
+              <h3>Faixa etária das vítimas</h3>
+              <p class="source">Média de 2021 a 2024. Os 5,1% restantes são meninas de até 17 anos ou casos sem idade informada.</p>
+            </figcaption>
+            <ul class="hbars" id="ageChart">
+              <li style="--v:29.4"><span class="hb-label">18 a 29 anos</span><span class="hb-track"><span class="hb-fill"></span></span><span class="hb-val">29,4%</span></li>
+              <li style="--v:50"><span class="hb-label">30 a 49 anos</span><span class="hb-track"><span class="hb-fill"></span></span><span class="hb-val">50%</span></li>
+              <li style="--v:15.5"><span class="hb-label">50 anos ou mais</span><span class="hb-track"><span class="hb-fill"></span></span><span class="hb-val">15,5%</span></li>
+            </ul>
+          </figure>
+        </div>
+
+        <p class="source data-source" data-reveal>Fonte: Fórum Brasileiro de Segurança Pública, Anuário Brasileiro de Segurança Pública e <a href="https://portaltj.tjrj.jus.br/documents/d/guest/nota-tecnica-dia-mulher-2026-v03" target="_blank" rel="noopener noreferrer">nota técnica do Dia da Mulher (março de 2026)</a>. O Anuário de julho de 2026 revisou 2025 para 1.571 vítimas.</p>
+      </div>
     </section>
-    
-    <!-- Charts Section -->
-    <section class="charts-section" id="charts">
-        <div class="container">
-            <div class="section-header">
-                <h2>Gráficos</h2>
-                <p>Visualize a evolução e os detalhes do feminicídio no Brasil através de dados atualizados</p>
-            </div>
-            
-            <div class="charts-container">
-                <div class="chart-card">
-                    <div class="chart-header">
-                        <i class="fas fa-chart-line"></i>
-                        <h3>Evolução Anual do Feminicídio</h3>
-                    </div>
-                    <div class="chart-wrapper">
-                        <canvas id="evolutionChart"></canvas>
-                    </div>
-                </div>
-                
-                <div class="chart-card">
-                    <div class="chart-header">
-                        <i class="fas fa-user-friends"></i>
-                        <h3>Faixa Etária das Vítimas</h3>
-                    </div>
-                    <div class="chart-wrapper">
-                        <canvas id="ageChart"></canvas>
-                    </div>
-                </div>
-            </div>
+
+    <!-- Teste -->
+    <section class="section quiz" id="teste">
+      <div class="wrap quiz-wrap">
+        <div class="quiz-intro" data-reveal>
+          <span class="kicker">Teste</span>
+          <h2 class="section-title">Teste seus conhecimentos</h2>
+          <p class="lead">O que você realmente sabe sobre feminicídio? Responda às perguntas abaixo e descubra.</p>
+          <a href="quiz.html" class="text-link">Quiz completo, com 10 perguntas <svg class="ico ico-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
+
+        <form class="quiz-form" id="quizForm" data-reveal novalidate>
+          <fieldset class="q" data-answer="a">
+            <legend><span class="q-n">1</span>Qual a definição correta de feminicídio?</legend>
+            <label><input type="radio" name="q1" value="a"><span>Assassinato de uma mulher motivado por razões de gênero, com menosprezo ou discriminação à condição de mulher</span></label>
+            <label><input type="radio" name="q1" value="b"><span>Qualquer assassinato de uma mulher, independente das circunstâncias</span></label>
+            <label><input type="radio" name="q1" value="c"><span>Assassinato cometido por um parceiro ou ex-parceiro íntimo</span></label>
+            <label><input type="radio" name="q1" value="d"><span>Crime de ódio contra qualquer pessoa do sexo feminino</span></label>
+            <p class="q-why">O que define o feminicídio é a motivação de gênero: violência doméstica e familiar, ou menosprezo e discriminação à condição de mulher.</p>
+          </fieldset>
+
+          <fieldset class="q" data-answer="b">
+            <legend><span class="q-n">2</span>O feminicídio foi tipificado como crime no Brasil em qual ano?</legend>
+            <label><input type="radio" name="q2" value="a"><span>2006</span></label>
+            <label><input type="radio" name="q2" value="b"><span>2015</span></label>
+            <label><input type="radio" name="q2" value="c"><span>2019</span></label>
+            <label><input type="radio" name="q2" value="d"><span>2020</span></label>
+            <p class="q-why">A Lei 13.104, de março de 2015, incluiu o feminicídio no Código Penal. 2006 é o ano da Lei Maria da Penha.</p>
+          </fieldset>
+
+          <fieldset class="q" data-answer="c">
+            <legend><span class="q-n">3</span>Qual a pena prevista para o crime de feminicídio no Brasil?</legend>
+            <label><input type="radio" name="q3" value="a"><span>6 a 20 anos de prisão</span></label>
+            <label><input type="radio" name="q3" value="b"><span>12 a 30 anos de prisão</span></label>
+            <label><input type="radio" name="q3" value="c"><span>20 a 40 anos de prisão</span></label>
+            <label><input type="radio" name="q3" value="d"><span>Prisão perpétua</span></label>
+            <p class="q-why">Desde a <a href="https://www.planalto.gov.br/CCiVil_03/_Ato2023-2026/2024/Lei/L14994.htm" target="_blank" rel="noopener noreferrer">Lei 14.994/2024</a>, o feminicídio é um crime autônomo, com pena de 20 a 40 anos. Antes, era de 12 a 30 anos.</p>
+          </fieldset>
+
+          <div class="quiz-result" id="quizResult" tabindex="-1" hidden>
+            <h3 id="resultTitle">Resultado</h3>
+            <p>Você acertou <strong id="score">0</strong> de 3 perguntas.</p>
+            <p id="resultMessage"></p>
+          </div>
+
+          <div class="quiz-actions">
+            <button type="submit" class="btn btn-solid" id="submitQuiz">Verificar respostas</button>
+            <button type="button" class="btn btn-ghost" id="retryQuiz" hidden>Refazer quiz</button>
+          </div>
+        </form>
+      </div>
     </section>
-    
-    <!-- Quiz Section -->
-    <section class="quiz-section" id="quiz">
-        <div class="container">
-            <div class="section-header">
-                <h2>Teste Seus Conhecimentos</h2>
-                <p>O que você realmente sabe sobre feminicídio? Responda às perguntas abaixo e descubra</p>
-            </div>
-            
-            <div class="quiz-container">
-                <div class="quiz-header">
-                    <h3>O que é feminicídio?</h3>
-                    <p>Selecione a resposta correta para cada pergunta</p>
-                </div>
-                
-                <div class="quiz-question">
-                    <h4>1. Qual a definição correta de feminicídio?</h4>
-                    <div class="quiz-options">
-                        <div class="quiz-option" data-correct="true">Assassinato de uma mulher motivado por razões de gênero, com menosprezo ou discriminação à condição de mulher</div>
-                        <div class="quiz-option" data-correct="false">Qualquer assassinato de uma mulher, independente das circunstâncias</div>
-                        <div class="quiz-option" data-correct="false">Assassinato cometido por um parceiro ou ex-parceiro íntimo</div>
-                        <div class="quiz-option" data-correct="false">Crime de ódio contra qualquer pessoa do sexo feminino</div>
-                    </div>
-                </div>
-                
-                <div class="quiz-question">
-                    <h4>2. O feminicídio foi tipificado como crime no Brasil em qual ano?</h4>
-                    <div class="quiz-options">
-                        <div class="quiz-option" data-correct="false">2006</div>
-                        <div class="quiz-option" data-correct="true">2015</div>
-                        <div class="quiz-option" data-correct="false">2019</div>
-                        <div class="quiz-option" data-correct="false">2020</div>
-                    </div>
-                </div>
-                
-                <div class="quiz-question">
-                    <h4>3. Qual a pena prevista para o crime de feminicídio no Brasil?</h4>
-                    <div class="quiz-options">
-                        <div class="quiz-option" data-correct="false">6 a 20 anos de prisão</div>
-                        <div class="quiz-option" data-correct="false">8 a 25 anos de prisão</div>
-                        <div class="quiz-option" data-correct="true">12 a 30 anos de prisão</div>
-                        <div class="quiz-option" data-correct="false">20 anos a prisão perpétua</div>
-                    </div>
-                </div>
-                
-                <div class="quiz-result" id="quizResult">
-                    <h4 id="resultTitle">Resultado do Quiz</h4>
-                    <p id="resultText">Você acertou <span id="score">0</span> de 3 perguntas.</p>
-                    <p id="resultMessage"></p>
-                    <button class="quiz-btn" id="retryQuiz">Refazer Quiz</button>
-                </div>
-                
-                <div style="text-align: center;">
-                    <button class="quiz-btn" id="submitQuiz">Verificar Respostas</button>
-                </div>
-            </div>
-        </div>
+
+    <!-- Apoio -->
+    <section class="section support on-dark" id="apoio">
+      <div class="wrap support-inner">
+        <span class="kicker">Apoio</span>
+        <h2 class="section-title">Você não está sozinha</h2>
+        <p class="lead">Receba uma mensagem de força e apoio. Clique no botão abaixo para uma nova mensagem.</p>
+        <blockquote class="message" aria-live="polite">
+          <p id="messageText">Sua vida importa. Sua voz merece ser ouvida. Você é mais forte do que imagina.</p>
+        </blockquote>
+        <button class="btn btn-light" id="newMessageBtn" type="button"><svg class="ico" aria-hidden="true"><use href="#i-refresh"/></svg>Nova mensagem de força</button>
+      </div>
     </section>
-    
-    <!-- Support Section -->
-    <section class="support-section" id="support">
-        <div class="container">
-            <div class="support-content">
-                <h2>Você não está sozinha</h2>
-                <p>Receba uma mensagem de força e apoio. Clique no botão abaixo para uma nova mensagem.</p>
-                
-                <div class="support-message">
-                    <div class="message-text" id="messageText">
-                        Sua vida importa. Sua voz merece ser ouvida. Você é mais forte do que imagina.
-                    </div>
-                </div>
-                
-                <button class="support-btn" id="newMessageBtn">
-                    <i class="fas fa-redo"></i> Nova Mensagem de Força
-                </button>
-            </div>
+
+    <!-- Relatos -->
+    <section class="section relatos" id="relatos">
+      <div class="wrap">
+        <div data-reveal>
+          <span class="kicker">Relatos</span>
+          <h2 class="section-title">Relatos de sobreviventes</h2>
+          <p class="lead">Histórias reais de mulheres que sobreviveram à violência e reconstruíram suas vidas.</p>
         </div>
+
+        <div class="relato-grid">
+          <a class="relato" href="relatos.html#relato-1" data-reveal>
+            <span class="relato-initial" aria-hidden="true">A</span>
+            <h3>Ana Clara, 32 anos</h3>
+            <p>Professora que sobreviveu a 3 anos de violência psicológica e física do ex-companheiro. Hoje é coordenadora pedagógica.</p>
+            <span class="text-link">Ler história completa <svg class="ico ico-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          </a>
+          <a class="relato" href="relatos.html#relato-2" data-reveal>
+            <span class="relato-initial" aria-hidden="true">B</span>
+            <h3>Beatriz, 28 anos</h3>
+            <p>Vítima de violência econômica durante 5 anos de casamento. Hoje é microempreendedora e criou uma loja online de sucesso.</p>
+            <span class="text-link">Ler história completa <svg class="ico ico-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          </a>
+          <a class="relato" href="relatos.html#relato-3" data-reveal>
+            <span class="relato-initial" aria-hidden="true">C</span>
+            <h3>Carla, 45 anos</h3>
+            <p>Enfermeira que sofreu tentativa de feminicídio por estrangulamento. Hoje especializou-se em atendimento a vítimas de violência.</p>
+            <span class="text-link">Ler história completa <svg class="ico ico-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          </a>
+        </div>
+
+        <div class="relatos-cta" data-reveal>
+          <p>Conheça mais histórias de superação e resiliência</p>
+          <a href="relatos.html" class="btn btn-solid">Ver todos os relatos <svg class="ico ico-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
     </section>
-    
-    <!-- Relatos Section -->
-    <section class="relatos-section" id="relatos">
-        <div class="container">
-            <div class="section-header">
-                <h2>Relatos de Sobreviventes</h2>
-                <p>Histórias reais de mulheres que sobreviveram à violência e reconstruíram suas vidas</p>
-            </div>
-            
-            <div class="relatos-preview">
-                <div class="relatos-grid">
-                    <div class="relato-preview-card">
-                        <div class="relato-preview-icon">
-                            <i class="fas fa-user-circle"></i>
-                        </div>
-                        <h3>Ana Clara, 32 anos</h3>
-                        <p>Professora que sobreviveu a 3 anos de violência psicológica e física do ex-companheiro. Hoje é coordenadora pedagógica.</p>
-                        <a href="relatos.html" class="relato-preview-btn">Ler história completa</a>
-                    </div>
-                    
-                    <div class="relato-preview-card">
-                        <div class="relato-preview-icon">
-                            <i class="fas fa-user-circle"></i>
-                        </div>
-                        <h3>Beatriz, 28 anos</h3>
-                        <p>Vítima de violência econômica durante 5 anos de casamento. Hoje é microempreendedora e criou uma loja online de sucesso.</p>
-                        <a href="relatos.html" class="relato-preview-btn">Ler história completa</a>
-                    </div>
-                    
-                    <div class="relato-preview-card">
-                        <div class="relato-preview-icon">
-                            <i class="fas fa-user-circle"></i>
-                        </div>
-                        <h3>Carla, 45 anos</h3>
-                        <p>Enfermeira que sofreu tentativa de feminicídio por estrangulamento. Hoje especializou-se em atendimento a vítimas de violência.</p>
-                        <a href="relatos.html" class="relato-preview-btn">Ler história completa</a>
-                    </div>
-                </div>
-                
-                <div class="relatos-cta">
-                    <p>Conheça mais histórias de superação e resiliência</p>
-                    <a href="relatos.html" class="btn btn-primary">Ver Todos os Relatos</a>
-                </div>
-            </div>
+
+    <!-- Guia -->
+    <section class="section guide" id="guia">
+      <div class="wrap guide-wrap">
+        <div class="guide-head" data-reveal>
+          <span class="kicker">Proteção</span>
+          <h2 class="section-title">Guia rápido de proteção</h2>
+          <a href="tel:180" class="btn btn-alert"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>Ligue 180</a>
         </div>
+        <ol class="steps">
+          <li data-reveal><h3>Procure um local seguro</h3><p>Se sentir que está em perigo imediato, saia do local. Vá para a casa de um familiar ou amigo de confiança, ou procure uma delegacia da mulher ou abrigo especializado.</p></li>
+          <li data-reveal><h3>Ligue para os serviços de apoio</h3><p>Disque 180 (Central de Atendimento à Mulher) ou 190 (Polícia Militar) em caso de emergência. Esses serviços são gratuitos e funcionam 24 horas por dia.</p></li>
+          <li data-reveal><h3>Conte com sua rede de apoio</h3><p>Informe pessoas de confiança sobre a situação. Não se isole. Ter uma rede de apoio é fundamental para sua segurança emocional e física.</p></li>
+          <li data-reveal><h3>Documente as ameaças ou abusos</h3><p>Guarde mensagens, e-mails, fotos de lesões ou qualquer outra prova que possa ser usada em uma eventual denúncia. Faça um Boletim de Ocorrência na delegacia mais próxima.</p></li>
+          <li data-reveal><h3>Não hesite em denunciar</h3><p>A denúncia é um passo crucial para interromper o ciclo de violência. Você pode fazer uma denúncia anônima pelo Disque 180 ou pessoalmente em qualquer delegacia.</p></li>
+          <li data-reveal><h3>Planeje sua segurança</h3><p>Tenha um plano de emergência: documentos importantes em local seguro, rota de fuga, contatos de emergência salvos no celular. Conheça seus direitos e os serviços disponíveis.</p></li>
+        </ol>
+      </div>
     </section>
-    
-    <!-- Guide Section -->
-    <section class="guide-section" id="guide">
-        <div class="container">
-            <div class="guide-container">
-                <div class="guide-header">
-                    <i class="fas fa-book"></i>
-                    <h2>Guia Rápido de Proteção</h2>
-                </div>
-                
-                <div class="guide-steps">
-                    <div class="guide-step">
-                        <div class="step-number">1</div>
-                        <h3>Procure um local seguro</h3>
-                        <p>Se sentir que está em perigo imediato, saia do local. Vá para a casa de um familiar ou amigo de confiança, ou procure uma delegacia da mulher ou abrigo especializado.</p>
-                    </div>
-                    
-                    <div class="guide-step">
-                        <div class="step-number">2</div>
-                        <h3>Ligue para os serviços de apoio</h3>
-                        <p>Disque 180 (Central de Atendimento à Mulher) ou 190 (Polícia Militar) em caso de emergência. Esses serviços são gratuitos e funcionam 24 horas por dia.</p>
-                    </div>
-                    
-                    <div class="guide-step">
-                        <div class="step-number">3</div>
-                        <h3>Conte com sua rede de apoio</h3>
-                        <p>Informe pessoas de confiança sobre a situação. Não se isole. Ter uma rede de apoio é fundamental para sua segurança emocional e física.</p>
-                    </div>
-                    
-                    <div class="guide-step">
-                        <div class="step-number">4</div>
-                        <h3>Documente as ameaças ou abusos</h3>
-                        <p>Guarde mensagens, e-mails, fotos de lesões ou qualquer outra prova que possa ser usada em uma eventual denúncia. Faça um Boletim de Ocorrência na delegacia mais próxima.</p>
-                    </div>
-                    
-                    <div class="guide-step">
-                        <div class="step-number">5</div>
-                        <h3>Não hesite em denunciar</h3>
-                        <p>A denúncia é um passo crucial para interromper o ciclo de violência. Você pode fazer uma denúncia anônima pelo Disque 180 ou pessoalmente em qualquer delegacia.</p>
-                    </div>
-                    
-                    <div class="guide-step">
-                        <div class="step-number">6</div>
-                        <h3>Planeje sua segurança</h3>
-                        <p>Tenha um plano de emergência: documentos importantes em local seguro, rota de fuga, contatos de emergência salvos no celular. Conheça seus direitos e os serviços disponíveis.</p>
-                    </div>
-                </div>
-            </div>
+  </main>
+
+  <footer class="site-footer on-dark">
+    <div class="wrap">
+      <div class="grid">
+        <div>
+          <a href="#home" class="brand">
+            <svg viewBox="0 0 30 20" aria-hidden="true"><rect x="0" y="8" width="2" height="4" rx="1"/><rect x="5" y="4" width="2" height="12" rx="1"/><rect x="10" y="0" width="2" height="20" rx="1"/><rect x="15" y="6" width="2" height="8" rx="1"/><rect x="20" y="9" width="2" height="2" rx="1"/><rect x="25" y="9.25" width="5" height="1.5" rx=".75"/></svg>
+            <span>Vozes Silenciadas</span>
+          </a>
+          <p>Plataforma interativa dedicada à conscientização, informação e combate ao feminicídio no Brasil. Junte-se a nós nessa luta por uma sociedade mais justa e segura para todas as mulheres.</p>
         </div>
-    </section>
-    
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-about">
-                    <div class="footer-logo">
-                        <i class="fas fa-hand-holding-heart"></i>
-                        Vozes Silenciadas
-                    </div>
-                    <p>Plataforma interativa dedicada à conscientização, informação e combate ao feminicídio no Brasil. Junte-se a nós nessa luta por uma sociedade mais justa e segura para todas as mulheres.</p>
-                </div>
-                
-                <div class="footer-links">
-                    <h4>Links Rápidos</h4>
-                    <ul>
-                        <li><a href="#home">Início</a></li>
-                        <li><a href="#emergency">Ajuda Imediata</a></li>
-                        <li><a href="#stats">Dados e Estatísticas</a></li>
-                        <li><a href="#quiz">Teste de Conhecimento</a></li>
-                        <li><a href="#relatos">Relatos</a></li>
-                    </ul>
-                </div>
-                
-                <div class="footer-contact">
-                    <h4>Contatos de Emergência</h4>
-                    <p><i class="fas fa-phone-alt"></i> Disque 180 - Central da Mulher</p>
-                    <p><i class="fas fa-phone-alt"></i> 190 - Polícia Militar</p>
-                    <p><i class="fas fa-phone-alt"></i> 192 - Samu</p>
-                    <p><i class="fas fa-globe"></i> Ministério da Mulher</p>
-                </div>
-            </div>
-            
-            <div class="footer-bottom">
-                <p>© 2023 Vozes Silenciadas. Todos os direitos reservados. | Este site foi desenvolvido para fins educativos e de conscientização.</p>
-                <p>Dados baseados em estatísticas oficiais do FBSP, IPEA e Ministério da Mulher, Família e Direitos Humanos.</p>
-            </div>
+        <div>
+          <h4>Links rápidos</h4>
+          <ul>
+            <li><a href="#ajuda">Ajuda imediata</a></li>
+            <li><a href="#dados">Dados e estatísticas</a></li>
+            <li><a href="cassio.html">Entenda o feminicídio</a></li>
+            <li><a href="quiz.html">Teste de conhecimento</a></li>
+            <li><a href="relatos.html">Relatos</a></li>
+          </ul>
         </div>
-    </footer>
-    
-    <script src="script.js"></script>
+        <div>
+          <h4>Contatos de emergência</h4>
+          <ul class="phones">
+            <li><b><a href="tel:180">180</a></b> Central de Atendimento à Mulher</li>
+            <li><b><a href="tel:190">190</a></b> Polícia Militar</li>
+            <li><b><a href="tel:192">192</a></b> Samu</li>
+            <li><b><a href="tel:100">100</a></b> Disque Direitos Humanos</li>
+            <li><b><a href="tel:188">188</a></b> CVV, apoio emocional 24h</li>
+          </ul>
+        </div>
+      </div>
+      <div class="bottom">
+        <p>© 2023–2026 Vozes Silenciadas. Site desenvolvido para fins educativos e de conscientização.</p>
+        <p>Dados do Fórum Brasileiro de Segurança Pública (2026).</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/vendor/gsap.min.js" defer></script>
+  <script src="assets/js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="assets/js/base.js" defer></script>
+  <script src="assets/js/home.js" defer></script>
 </body>
 </html>
