@@ -32,14 +32,16 @@
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
   <header class="site-header">
-    <div class="wrap">
-      <a href="#home" class="brand" aria-label="Vozes Silenciadas, início">
-        <svg viewBox="0 0 30 20" aria-hidden="true"><rect x="0" y="8" width="2" height="4" rx="1"/><rect x="5" y="4" width="2" height="12" rx="1"/><rect x="10" y="0" width="2" height="20" rx="1"/><rect x="15" y="6" width="2" height="8" rx="1"/><rect x="20" y="9" width="2" height="2" rx="1"/><rect x="25" y="9.25" width="5" height="1.5" rx=".75"/></svg>
-        <span>Vozes Silenciadas</span>
-      </a>
+    <div class="safety-strip">
+      <div class="wrap">
+        <p><span class="hide-sm">Em perigo agora? Ligue <a href="tel:190">190</a>. Violência contra a mulher: <a href="tel:180">180</a>, 24h e gratuito.</span><span class="show-sm">Perigo: <a href="tel:190">190</a> · Mulher: <a href="tel:180">180</a></span></p>
+        <button class="exit-link" data-exit type="button" title="Sai deste site na hora e abre uma página neutra">Sair do site <kbd>Esc</kbd></button>
+      </div>
+    </div>
+    <div class="wrap nav-row">
+      <a href="#home" class="brand">Vozes Silenciadas</a>
       <nav class="nav" id="menu" aria-label="Principal">
         <ul>
-          <li><a href="#home">Início</a></li>
           <li><a href="#ajuda">Ajuda</a></li>
           <li><a href="#sobre">Sobre</a></li>
           <li><a href="#dados">Dados</a></li>
@@ -49,44 +51,36 @@
           <li><a href="#relatos">Relatos</a></li>
         </ul>
       </nav>
-      <a class="call-btn" href="tel:180"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>Ligue 180</a>
       <button class="menu-btn" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu"><span></span></button>
     </div>
   </header>
 
-  <button class="exit" data-exit type="button" title="Sai deste site na hora e abre uma página neutra">
-    <svg class="ico" aria-hidden="true"><use href="#i-door"/></svg><span class="exit-long">Saída rápida</span><span class="exit-short" aria-hidden="true">Sair</span> <kbd>Esc</kbd>
-  </button>
-
   <main id="conteudo">
     <!-- Abertura -->
-    <section class="hero on-dark" id="home">
-      <div class="wrap hero-inner">
-        <span class="kicker">Combate ao feminicídio no Brasil</span>
-        <h1>Por todas as vozes que foram <em>caladas</em></h1>
-        <p class="hero-text">Uma plataforma interativa para conscientização, informação e ação no combate ao feminicídio no Brasil. Aqui você encontra dados, apoio e recursos para se proteger ou ajudar alguém.</p>
-        <div class="hero-actions">
-          <a href="#sobre" class="btn btn-light">Saiba mais</a>
-          <a href="#ajuda" class="btn btn-alert">Preciso de ajuda</a>
-          <a href="#relatos" class="btn btn-ghost">Relatos <svg class="ico ico-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1>Por todas as vozes que foram caladas</h1>
+          <p class="hero-text">Uma plataforma interativa para conscientização, informação e ação no combate ao feminicídio no Brasil. Aqui você encontra dados, apoio e recursos para se proteger ou ajudar alguém.</p>
+          <div class="hero-actions">
+            <a href="#ajuda" class="btn btn-alert">Preciso de ajuda</a>
+            <a href="#sobre" class="plain-link">Saiba mais</a>
+            <a href="#relatos" class="plain-link">Relatos</a>
+          </div>
         </div>
+        <figure class="tally">
+          <p class="tally-num">1.568</p>
+          <svg class="tally-grid" viewBox="0 0 440 287" role="img" aria-label="Grade com 1.568 quadrados, um para cada mulher morta por feminicídio no Brasil em 2025"></svg>
+          <figcaption>mulheres foram mortas por feminicídio no Brasil em 2025. Cada quadrado é uma delas. <span class="source">Fonte: FBSP, 2026.</span></figcaption>
+        </figure>
       </div>
-      <figure class="voice">
-        <svg class="voice-svg" viewBox="0 0 1568 120" preserveAspectRatio="none" role="img" aria-labelledby="voice-cap">
-          <path class="voice-path" d=""/>
-        </svg>
-        <figcaption id="voice-cap" class="wrap">
-          Cada traço desta linha é uma mulher morta por feminicídio no Brasil em 2025: <strong>1.568</strong>.
-        </figcaption>
-      </figure>
     </section>
 
     <!-- Ajuda imediata -->
     <section class="section emergency" id="ajuda">
       <div class="wrap">
         <div class="emergency-head" data-reveal>
-          <span class="kicker kicker-alert">Ajuda imediata</span>
-          <h2 class="section-title">Você está em perigo? Use uma das opções abaixo <em>imediatamente</em></h2>
+          <h2 class="section-title">Você está em perigo? Use uma das opções abaixo imediatamente</h2>
         </div>
 
         <div class="help-grid">
@@ -101,14 +95,12 @@
           </article>
 
           <article class="help" data-reveal>
-            <svg class="ico help-ico" aria-hidden="true"><use href="#i-shield"/></svg>
             <h3>Guia rápido de proteção</h3>
             <p>Passos essenciais para se proteger em situações de risco iminente.</p>
             <a href="#guia" class="text-link">Ver guia <svg class="ico ico-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </article>
 
           <article class="help" data-reveal>
-            <svg class="ico help-ico" aria-hidden="true"><use href="#i-pin"/></svg>
             <h3>Encontre ajuda próxima</h3>
             <p>Localize delegacias da mulher, abrigos e serviços de apoio na sua região.</p>
             <ul class="link-list">
@@ -128,7 +120,6 @@
     <!-- Sobre -->
     <section class="section about" id="sobre">
       <div class="wrap">
-        <span class="kicker" data-reveal>Sobre o projeto</span>
         <p class="about-intro" data-reveal>“Vozes Silenciadas” é uma plataforma interativa que reúne dados, gráficos, relatos e informações essenciais para conscientizar e capacitar a sociedade na luta contra o feminicídio.</p>
         <div class="about-grid">
           <blockquote class="about-quote" data-reveal>
@@ -149,7 +140,6 @@
     <section class="section stats" id="dados">
       <div class="wrap">
         <div data-reveal>
-          <span class="kicker">Dados</span>
           <h2 class="section-title">Dados impactantes</h2>
           <p class="lead">Os números do feminicídio no Brasil revelam uma realidade alarmante que exige atenção e ação imediata.</p>
         </div>
@@ -202,7 +192,6 @@
     <section class="section quiz" id="teste">
       <div class="wrap quiz-wrap">
         <div class="quiz-intro" data-reveal>
-          <span class="kicker">Teste</span>
           <h2 class="section-title">Teste seus conhecimentos</h2>
           <p class="lead">O que você realmente sabe sobre feminicídio? Responda às perguntas abaixo e descubra.</p>
           <a href="quiz.html" class="text-link">Quiz completo, com 10 perguntas <svg class="ico ico-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -253,7 +242,6 @@
     <!-- Apoio -->
     <section class="section support on-dark" id="apoio">
       <div class="wrap support-inner">
-        <span class="kicker">Apoio</span>
         <h2 class="section-title">Você não está sozinha</h2>
         <p class="lead">Receba uma mensagem de força e apoio. Clique no botão abaixo para uma nova mensagem.</p>
         <blockquote class="message" aria-live="polite">
@@ -267,26 +255,22 @@
     <section class="section relatos" id="relatos">
       <div class="wrap">
         <div data-reveal>
-          <span class="kicker">Relatos</span>
           <h2 class="section-title">Relatos de sobreviventes</h2>
           <p class="lead">Histórias reais de mulheres que sobreviveram à violência e reconstruíram suas vidas.</p>
         </div>
 
         <div class="relato-grid">
           <a class="relato" href="relatos.html#relato-1" data-reveal>
-            <span class="relato-initial" aria-hidden="true">A</span>
             <h3>Ana Clara, 32 anos</h3>
             <p>Professora que sobreviveu a 3 anos de violência psicológica e física do ex-companheiro. Hoje é coordenadora pedagógica.</p>
             <span class="text-link">Ler história completa <svg class="ico ico-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></span>
           </a>
           <a class="relato" href="relatos.html#relato-2" data-reveal>
-            <span class="relato-initial" aria-hidden="true">B</span>
             <h3>Beatriz, 28 anos</h3>
             <p>Vítima de violência econômica durante 5 anos de casamento. Hoje é microempreendedora e criou uma loja online de sucesso.</p>
             <span class="text-link">Ler história completa <svg class="ico ico-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></span>
           </a>
           <a class="relato" href="relatos.html#relato-3" data-reveal>
-            <span class="relato-initial" aria-hidden="true">C</span>
             <h3>Carla, 45 anos</h3>
             <p>Enfermeira que sofreu tentativa de feminicídio por estrangulamento. Hoje especializou-se em atendimento a vítimas de violência.</p>
             <span class="text-link">Ler história completa <svg class="ico ico-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></span>
@@ -304,7 +288,6 @@
     <section class="section guide" id="guia">
       <div class="wrap guide-wrap">
         <div class="guide-head" data-reveal>
-          <span class="kicker">Proteção</span>
           <h2 class="section-title">Guia rápido de proteção</h2>
           <a href="tel:180" class="btn btn-alert"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>Ligue 180</a>
         </div>
@@ -324,9 +307,7 @@
     <div class="wrap">
       <div class="grid">
         <div>
-          <a href="#home" class="brand">
-            <svg viewBox="0 0 30 20" aria-hidden="true"><rect x="0" y="8" width="2" height="4" rx="1"/><rect x="5" y="4" width="2" height="12" rx="1"/><rect x="10" y="0" width="2" height="20" rx="1"/><rect x="15" y="6" width="2" height="8" rx="1"/><rect x="20" y="9" width="2" height="2" rx="1"/><rect x="25" y="9.25" width="5" height="1.5" rx=".75"/></svg>
-            <span>Vozes Silenciadas</span>
+          <a href="#home" class="brand">Vozes Silenciadas
           </a>
           <p>Plataforma interativa dedicada à conscientização, informação e combate ao feminicídio no Brasil. Junte-se a nós nessa luta por uma sociedade mais justa e segura para todas as mulheres.</p>
         </div>

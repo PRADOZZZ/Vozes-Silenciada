@@ -5,47 +5,28 @@
   var hasGsap = !!(window.gsap && window.ScrollTrigger) && !reduce;
   var nf = new Intl.NumberFormat('pt-BR');
 
-  /* ---------- Linha de vozes: 1.568 traços, um por vítima de 2025 ---------- */
-  (function voice() {
-    var svg = document.querySelector('.voice-svg');
+  /* ---------- Grade: 1.568 quadrados, um por vítima de 2025 (49 x 32) ---------- */
+  (function tally() {
+    var svg = document.querySelector('.tally-grid');
     if (!svg) return;
-    var N = 1568, H = 120, MID = H / 2, W = 0.62, GROUPS = 28;
-    var seed = 1568;
-    function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
-
-    var heights = [];
-    for (var i = 0; i < N; i++) {
-      var t = i / N;
-      // frases de fala: envelopes que sobem e somem, como uma voz gravada
-      var phrase = Math.pow(Math.max(0, Math.sin(t * Math.PI * 9.5 + Math.sin(t * 7) * 1.4)), 0.7);
-      var breath = 0.55 + 0.45 * Math.sin(t * Math.PI * 2.3 + 0.8);
-      var grain = 0.35 + 0.65 * rnd();
-      var h = 3 + (H - 10) * phrase * breath * grain;
-      heights.push(Math.max(2, h));
-    }
-
+    var COLS = 49, ROWS = 32, STEP = 9, SIZE = 6.4;
     var ns = 'http://www.w3.org/2000/svg';
-    var old = svg.querySelector('.voice-path');
-    if (old) old.remove();
-    var per = Math.ceil(N / GROUPS);
-    var groups = [];
-    for (var g = 0; g < GROUPS; g++) {
-      var d = '';
-      for (var j = g * per; j < Math.min(N, (g + 1) * per); j++) {
-        var hh = heights[j];
-        d += 'M' + (j + (1 - W) / 2).toFixed(2) + ' ' + (MID - hh / 2).toFixed(1) + 'h' + W + 'v' + hh.toFixed(1) + 'h-' + W + 'z';
+    var rows = [];
+    for (var r = 0; r < ROWS; r++) {
+      var g = document.createElementNS(ns, 'g');
+      for (var c = 0; c < COLS; c++) {
+        var rect = document.createElementNS(ns, 'rect');
+        rect.setAttribute('x', c * STEP);
+        rect.setAttribute('y', r * STEP);
+        rect.setAttribute('width', SIZE);
+        rect.setAttribute('height', SIZE);
+        g.appendChild(rect);
       }
-      var p = document.createElementNS(ns, 'path');
-      p.setAttribute('d', d);
-      p.setAttribute('class', 'voice-path');
-      svg.appendChild(p);
-      groups.push(p);
+      svg.appendChild(g);
+      rows.push(g);
     }
-
     if (hasGsap) {
-      gsap.set(groups, { scaleY: 0.04, opacity: 0.3, transformOrigin: '50% 50%' });
-      gsap.to(groups, { scaleY: 1, opacity: 0.8, duration: 1.1, ease: 'power3.out', stagger: 0.045, delay: 0.25 });
-      gsap.fromTo('.hero-inner > *', { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: 'power3.out', stagger: 0.09 });
+      gsap.from(rows, { opacity: 0, duration: 0.5, ease: 'power1.out', stagger: 0.035, delay: 0.2 });
     }
   })();
 
