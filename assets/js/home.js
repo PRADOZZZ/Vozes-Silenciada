@@ -5,29 +5,94 @@
   var hasGsap = !!(window.gsap && window.ScrollTrigger) && !reduce;
   var nf = new Intl.NumberFormat('pt-BR');
 
-  /* ---------- Grade: 1.568 quadrados, um por vítima de 2025 (49 x 32) ---------- */
-  (function tally() {
+  /* ---------- Traços à mão: preparar para "desenhar" ---------- */
+  function prepDraw(paths) {
+    paths.forEach(function (p) {
+      var len = p.getTotalLength();
+      p.style.strokeDasharray = len;
+      p.style.strokeDashoffset = len;
+    });
+  }
+
+  /* ---------- Abertura ---------- */
+  (function hero() {
+    var lines = document.querySelectorAll('.mega .line > span');
+    var under = document.querySelectorAll('.scribble-under path');
+    var arrow = document.querySelectorAll('.scribble-arrow path');
+    if (!hasGsap || !lines.length) return;
+    prepDraw([].slice.call(under).concat([].slice.call(arrow)));
+    var tl = gsap.timeline({ delay: 0.15 });
+    tl.from(lines, { yPercent: 105, duration: 1.1, ease: 'power4.out', stagger: 0.12 })
+      .to(under, { strokeDashoffset: 0, duration: 0.55, ease: 'power2.inOut', stagger: 0.18 }, '-=0.35')
+      .from('.hero-foot', { opacity: 0, y: 16, duration: 0.7, ease: 'power3.out' }, '-=0.5')
+      .from('.hero-note', { opacity: 0, duration: 0.4 }, '-=0.1')
+      .to(arrow, { strokeDashoffset: 0, duration: 0.4, ease: 'power2.out', stagger: 0.15 }, '<');
+
+    // ao rolar, as linhas se afastam em velocidades diferentes
+    var parts = document.querySelectorAll('.mega .line');
+    [-6, 4, -2].forEach(function (x, k) {
+      if (!parts[k]) return;
+      gsap.to(parts[k], {
+        xPercent: x, ease: 'none',
+        scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.6 }
+      });
+    });
+  })();
+
+  /* ---------- Contagem: 1.568 quadrados (49 x 32) que se enchem ao rolar ---------- */
+  (function count() {
     var svg = document.querySelector('.tally-grid');
     if (!svg) return;
-    var COLS = 49, ROWS = 32, STEP = 9, SIZE = 6.4;
+    var COLS = 49, ROWS = 32, STEP = 9, SIZE = 6.4, N = COLS * ROWS;
     var ns = 'http://www.w3.org/2000/svg';
-    var rows = [];
+    var cells = [];
+    var frag = document.createDocumentFragment();
     for (var r = 0; r < ROWS; r++) {
-      var g = document.createElementNS(ns, 'g');
       for (var c = 0; c < COLS; c++) {
         var rect = document.createElementNS(ns, 'rect');
         rect.setAttribute('x', c * STEP);
         rect.setAttribute('y', r * STEP);
         rect.setAttribute('width', SIZE);
         rect.setAttribute('height', SIZE);
-        g.appendChild(rect);
+        frag.appendChild(rect);
+        cells.push(rect);
       }
-      svg.appendChild(g);
-      rows.push(g);
     }
-    if (hasGsap) {
-      gsap.from(rows, { opacity: 0, duration: 0.5, ease: 'power1.out', stagger: 0.035, delay: 0.2 });
+    svg.appendChild(frag);
+    if (!hasGsap) return;
+
+    var val = document.querySelector('.count-val');
+    var circle = document.querySelectorAll('.scribble-circle path');
+    var note = document.querySelector('.count-note');
+    prepDraw([].slice.call(circle));
+    gsap.set(note, { opacity: 0, y: 8 });
+    cells.forEach(function (el) { el.style.opacity = 0.12; });
+
+    var shown = 0, done = false;
+    function paint(n) {
+      if (n > shown) { for (var i = shown; i < n; i++) cells[i].style.opacity = 1; }
+      else { for (var j = n; j < shown; j++) cells[j].style.opacity = 0.12; }
+      shown = n;
+      val.textContent = nf.format(n);
     }
+    paint(0);
+    ScrollTrigger.create({
+      trigger: '.count', start: 'top top', end: 'bottom bottom', scrub: true,
+      onUpdate: function (st) {
+        var p = Math.min(1, st.progress / 0.82);
+        paint(Math.round(p * N));
+        var full = st.progress >= 0.82;
+        if (full && !done) {
+          done = true;
+          gsap.to(circle, { strokeDashoffset: 0, duration: 0.7, ease: 'power2.inOut' });
+          gsap.to(note, { opacity: 1, y: 0, duration: 0.5, delay: 0.35, ease: 'power3.out' });
+        } else if (!full && done) {
+          done = false;
+          gsap.to(circle, { strokeDashoffset: function (i, el) { return el.getTotalLength(); }, duration: 0.3 });
+          gsap.to(note, { opacity: 0, y: 8, duration: 0.2 });
+        }
+      }
+    });
   })();
 
   /* ---------- Evolução anual ---------- */
