@@ -14,6 +14,7 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/playfair.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/reenie.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/home.css">
 </head>
@@ -58,21 +59,38 @@
   <main id="conteudo">
     <!-- Abertura -->
     <section class="hero" id="home">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <h1>Por todas as vozes que foram caladas</h1>
+      <div class="wrap">
+        <h1 class="mega" aria-label="Por todas as vozes que foram caladas">
+          <span class="line" aria-hidden="true"><span>Por todas</span></span>
+          <span class="line line-2" aria-hidden="true"><span>as vozes que</span></span>
+          <span class="line" aria-hidden="true"><span>foram <span class="marked">caladas<svg class="scribble scribble-under" viewBox="0 0 400 34" preserveAspectRatio="none" aria-hidden="true"><path d="M6 20 C 58 9, 132 25, 214 14 S 338 7, 394 17"/><path d="M28 28 C 120 19, 250 30, 372 22"/></svg></span></span></span>
+        </h1>
+        <div class="hero-foot">
           <p class="hero-text">Uma plataforma interativa para conscientização, informação e ação no combate ao feminicídio no Brasil. Aqui você encontra dados, apoio e recursos para se proteger ou ajudar alguém.</p>
-          <div class="hero-actions">
-            <a href="#ajuda" class="btn btn-alert">Preciso de ajuda</a>
-            <a href="#sobre" class="plain-link">Saiba mais</a>
-            <a href="#relatos" class="plain-link">Relatos</a>
+          <div class="hero-cta">
+            <div class="hero-actions">
+              <a href="#ajuda" class="btn btn-alert">Preciso de ajuda</a>
+              <a href="#sobre" class="plain-link">Saiba mais</a>
+              <a href="#relatos" class="plain-link">Relatos</a>
+            </div>
+            <p class="hand hero-note"><svg class="scribble scribble-arrow" viewBox="0 0 90 60" aria-hidden="true"><path d="M84 52 C 60 50, 30 40, 14 12"/><path d="M6 22 L 13 10 L 26 16"/></svg>ligue 180, 24h e de graça</p>
           </div>
         </div>
-        <figure class="tally">
-          <p class="tally-num">1.568</p>
+      </div>
+    </section>
+
+    <!-- Contagem -->
+    <section class="count" id="contagem" aria-labelledby="count-label">
+      <div class="count-pin">
+        <div class="wrap count-grid">
+          <div class="count-text">
+            <p class="count-num"><span class="count-val" data-final="1.568">1.568</span><svg class="scribble scribble-circle" viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"><path d="M58 22 C 120 2, 250 6, 284 44 C 306 80, 232 112, 140 114 C 54 116, 6 94, 12 60 C 16 34, 60 18, 104 12"/></svg></p>
+            <p class="count-label" id="count-label">mulheres foram mortas por feminicídio no Brasil em 2025.</p>
+            <p class="hand count-note">uma a cada cinco horas e meia</p>
+            <p class="source">Cada quadrado é uma delas. Fonte: Fórum Brasileiro de Segurança Pública, 2026.</p>
+          </div>
           <svg class="tally-grid" viewBox="0 0 440 287" role="img" aria-label="Grade com 1.568 quadrados, um para cada mulher morta por feminicídio no Brasil em 2025"></svg>
-          <figcaption>mulheres foram mortas por feminicídio no Brasil em 2025. Cada quadrado é uma delas. <span class="source">Fonte: FBSP, 2026.</span></figcaption>
-        </figure>
+        </div>
       </div>
     </section>
 

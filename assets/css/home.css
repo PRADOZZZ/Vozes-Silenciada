@@ -1,27 +1,59 @@
 /* Página inicial */
 
-/* ---------- Abertura ---------- */
-.hero { padding: calc(var(--header-h) + clamp(48px, 8vw, 104px)) 0 clamp(64px, 8vw, 104px); border-bottom: 1px solid var(--line); }
-.hero-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(40px, 6vw, 96px); align-items: end; }
-.hero h1 {
-  font-size: clamp(2.8rem, 6.6vw, 5.6rem);
-  font-weight: 500; line-height: 1; letter-spacing: -0.025em;
-  max-width: 12ch;
+/* ---------- Abertura: letra grande, feita para ser lida de longe ---------- */
+.hero { padding: calc(var(--header-h) + clamp(28px, 5vw, 72px)) 0 clamp(56px, 7vw, 96px); overflow: hidden; }
+.mega {
+  font-size: clamp(3.3rem, 11.6vw, 11rem);
+  font-weight: 500; line-height: .96; letter-spacing: -0.035em;
+  max-width: none;
 }
-.hero-text { margin-top: 32px; max-width: 50ch; font-size: clamp(1.06rem, 1.4vw, 1.18rem); color: var(--ink-2); }
-.hero-actions { margin-top: 36px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
+.mega .line { display: block; overflow: hidden; padding-bottom: .06em; margin-bottom: -.06em; }
+.mega .line > span { display: inline-block; }
+.mega .line-2 { padding-left: 9vw; }
+.marked { position: relative; display: inline-block; }
+.scribble-under { position: absolute; left: -2%; right: -2%; bottom: -.02em; width: 104%; height: .2em; }
+.hero-foot {
+  margin-top: clamp(36px, 5vw, 64px);
+  display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 80px); align-items: start;
+  padding-top: 28px; border-top: 1px solid var(--line-strong);
+}
+.hero-text { max-width: 46ch; font-size: clamp(1.05rem, 1.35vw, 1.18rem); color: var(--ink-2); }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
+.hero-note { position: relative; margin: 26px 0 0 92px; transform: rotate(-3deg); transform-origin: left; }
+.scribble-arrow { position: absolute; left: -84px; top: -40px; width: 76px; height: 52px; }
+@media (max-width: 760px) {
+  .mega { font-size: 15.2vw; }
+  .mega .line-2 { padding-left: 0; }
+  .hero-note { margin: 18px 0 0; }
+  .scribble-arrow { display: none; }
+  .hero-foot { grid-template-columns: 1fr; }
+}
 
-.tally { margin: 0; }
-.tally-num {
-  font-family: var(--serif); font-weight: 500; font-size: clamp(3rem, 5.4vw, 4.4rem); line-height: 1;
-  letter-spacing: -0.03em; font-variant-numeric: lining-nums tabular-nums; margin-bottom: 18px;
+/* ---------- Contagem (rolagem) ---------- */
+.count { position: relative; height: 260vh; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.count-pin { position: sticky; top: var(--header-h); height: calc(100svh - var(--header-h)); display: flex; align-items: center; }
+.count-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
+.count-num {
+  position: relative; display: inline-block;
+  font-family: var(--serif); font-weight: 500; line-height: 1; letter-spacing: -0.04em;
+  font-size: clamp(4.4rem, 12vw, 10rem); font-variant-numeric: lining-nums tabular-nums;
 }
+.scribble-circle { position: absolute; left: -12%; top: -14%; width: 124%; height: 128%; }
+.count-label { margin-top: 18px; font-size: clamp(1.15rem, 1.8vw, 1.45rem); max-width: 24ch; line-height: 1.35; }
+.count-note { margin-top: 18px; font-size: 2rem; transform: rotate(-2deg); transform-origin: left; }
+.count .source { margin-top: 22px; max-width: 40ch; }
 .tally-grid { width: 100%; height: auto; }
-.tally-grid rect { fill: var(--violet-600); }
-.tally figcaption { margin-top: 16px; font-size: .98rem; color: var(--ink-2); max-width: 44ch; }
-.tally figcaption .source { display: block; margin-top: 6px; }
+.tally-grid rect { fill: var(--ink); }
 @media (max-width: 900px) {
-  .hero-grid { grid-template-columns: 1fr; align-items: start; }
+  .count { height: 240vh; }
+  .count-grid { grid-template-columns: 1fr; gap: 24px; }
+  .count-num { font-size: clamp(4rem, 20vw, 6rem); }
+  .count-note { font-size: 1.7rem; margin-top: 10px; }
+  .count .source { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .count { height: auto; padding: 72px 0; }
+  .count-pin { position: static; height: auto; }
 }
 
 /* ---------- Ajuda imediata ---------- */
@@ -244,7 +276,6 @@
 @media (max-width: 900px) { .guide-wrap { grid-template-columns: 1fr; } .guide-head { position: static; } }
 
 @media (max-width: 620px) {
-  .hero h1 { font-size: clamp(2.6rem, 12vw, 3.4rem); }
 }
 
 /* editorial: colunas com fio no topo em vez de cartões */
