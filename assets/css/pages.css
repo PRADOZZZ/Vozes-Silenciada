@@ -28,7 +28,7 @@
 /* ---------- Filtros ---------- */
 .filters-bar {
   position: sticky; top: var(--header-h); z-index: 50;
-  background: rgba(246, 241, 235, .94);
+  background: color-mix(in oklch, var(--paper) 94%, transparent);
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
 }
@@ -240,3 +240,23 @@ html.dark .timeline li::after { background: var(--paper); }
 .quiz-end .score { font-family: var(--serif); font-size: clamp(4rem, 10vw, 6rem); line-height: 1; color: var(--violet-800); }
 .quiz-end p { color: var(--ink-2); }
 .quiz-end .quiz-nav { margin-top: 28px; }
+
+/* relatos numerados */
+.relatos-grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0 32px; }
+.relato-card {
+  background: none; border: 0; border-top: 1px solid var(--line-strong); border-radius: 0;
+  padding: 18px 0 30px; gap: 6px;
+}
+.relato-card:hover { border-color: var(--ink); }
+.relato-n {
+  font-family: var(--serif); font-weight: 500; line-height: .9; letter-spacing: -0.04em;
+  font-size: clamp(3.4rem, 6vw, 4.6rem); color: var(--lilas); font-variant-numeric: lining-nums tabular-nums;
+  margin-bottom: 10px;
+}
+.relato-card:hover .relato-n { color: var(--pen); }
+.relato-card h3 { font-size: 1.4rem; }
+.relato-meta { font-size: .9rem; color: var(--ink-3); }
+.relato-excerpt { font-size: .98rem; }
+.read-more { font-size: .95rem; }
+.relato-n-big { font-size: clamp(5rem, 12vw, 8rem); margin: 0 0 4px; color: var(--pen); }
+::view-transition-group(relato-numero) { animation-duration: .5s; animation-timing-function: cubic-bezier(.23, 1, .32, 1); }

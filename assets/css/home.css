@@ -72,7 +72,7 @@
 }
 .help h3 { font-size: 1.55rem; }
 .help p { color: var(--ink-2); }
-.help-main { background: #1c171b; color: var(--paper); border-color: transparent; }
+.help-main { background: var(--night); color: var(--paper); border-color: transparent; }
 .help-main h3 { font-size: clamp(2.2rem, 3.6vw, 3rem); }
 .help-main p { color: rgba(246, 241, 235, .8); }
 .help-main .btn-ghost { color: var(--paper); }
@@ -228,7 +228,7 @@
 .quiz-form.is-checked .q-why { display: block; }
 .quiz-form.is-checked label { cursor: default; }
 
-.quiz-result { background: #1c171b; color: var(--paper); border-radius: var(--radius); padding: 24px; }
+.quiz-result { background: var(--night); color: var(--paper); border-radius: var(--radius); padding: 24px; }
 .quiz-result h3 { font-size: 1.6rem; margin-bottom: 6px; }
 .quiz-result p { color: rgba(246, 241, 235, .82); }
 .quiz-actions { display: flex; gap: 12px; flex-wrap: wrap; }
@@ -286,3 +286,13 @@
 .relato-grid { gap: 32px; }
 .help-grid { gap: 32px; }
 .link-list a { color: var(--ink); }
+
+/* Sinal Vermelho */
+.sinal {
+  margin-top: 56px; display: grid; grid-template-columns: minmax(140px, 220px) 1fr; gap: clamp(24px, 5vw, 64px); align-items: center;
+  padding: clamp(28px, 4vw, 44px) 0; border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong);
+}
+.sinal-x { width: 100%; height: auto; stroke-width: 9; }
+.sinal h3 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); max-width: 18ch; }
+.sinal p { margin-top: 14px; max-width: 56ch; color: var(--ink-2); font-size: 1.08rem; }
+@media (max-width: 620px) { .sinal { grid-template-columns: 96px 1fr; align-items: start; } .sinal h3 { font-size: 1.6rem; } }

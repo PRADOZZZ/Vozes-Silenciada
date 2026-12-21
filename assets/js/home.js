@@ -95,6 +95,17 @@
     });
   })();
 
+  /* ---------- X do Sinal Vermelho, desenhado quando aparece ---------- */
+  (function sinal() {
+    var paths = document.querySelectorAll('.sinal-x path');
+    if (!hasGsap || !paths.length) return;
+    prepDraw([].slice.call(paths));
+    gsap.to(paths, {
+      strokeDashoffset: 0, duration: 0.45, ease: 'power2.inOut', stagger: 0.3,
+      scrollTrigger: { trigger: '.sinal', start: 'top 75%', once: true }
+    });
+  })();
+
   /* ---------- Evolução anual ---------- */
   (function years() {
     var el = document.getElementById('yearChart');

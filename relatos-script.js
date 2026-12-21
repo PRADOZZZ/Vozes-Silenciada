@@ -659,12 +659,13 @@ const relatos = [
             container.innerHTML = '<div class="no-results"><h3>Nenhum relato encontrado</h3><p>Tente ajustar os filtros ou usar termos de busca diferentes.</p></div>';
         } else {
             container.innerHTML = list.map(function (r) {
+                var n = (r.id < 10 ? '0' : '') + r.id;
                 return '<article class="relato-card" id="relato-' + r.id + '">' +
-                    '<p class="relato-meta">' + esc(r.cidade) + ' · ' + r.ano + ' · ' + r.idade + ' anos</p>' +
+                    '<p class="relato-n" aria-hidden="true">' + n + '</p>' +
                     '<h3>' + esc(r.nome) + '</h3>' +
-                    '<p class="relato-role">' + esc(r.profissao) + '</p>' +
-                    '<p class="relato-excerpt">' + esc(excerpt(r.detalhes, 160)) + '</p>' +
-                    '<button class="read-more" type="button" data-id="' + r.id + '">Ler história completa<svg class="ico ico-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>' +
+                    '<p class="relato-meta">' + esc(r.profissao) + ', ' + r.idade + ' anos · ' + esc(r.cidade) + '</p>' +
+                    '<p class="relato-excerpt">' + esc(excerpt(r.detalhes, 120)) + '</p>' +
+                    '<button class="read-more" type="button" data-id="' + r.id + '">Ler a história de ' + esc(r.nome.split(' ')[0]) + '</button>' +
                     '</article>';
             }).join('');
             if (window.gsap && !reduce) {
@@ -690,8 +691,9 @@ const relatos = [
         var r = relatos.find(function (x) { return x.id === id; });
         if (!r) return;
         modalContent.innerHTML =
-            '<p class="relato-meta">' + esc(r.cidade) + ' · ' + esc(regioes[r.regiao] || r.regiao) + ' · relato de ' + r.ano + '</p>' +
+            '<p class="relato-n relato-n-big" aria-hidden="true">' + (r.id < 10 ? '0' : '') + r.id + '</p>' +
             '<h2 id="modalTitle">' + esc(r.nome) + '</h2>' +
+            '<p class="relato-meta">' + esc(r.cidade) + ' · ' + esc(regioes[r.regiao] || r.regiao) + ' · relato de ' + r.ano + '</p>' +
             '<dl class="facts">' +
             '<div><dt>Idade</dt><dd>' + r.idade + ' anos</dd></div>' +
             '<div><dt>Profissão</dt><dd>' + esc(r.profissao) + '</dd></div>' +
@@ -704,7 +706,22 @@ const relatos = [
             '<ul class="tags" aria-label="Palavras-chave">' + r.tags.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
             '<p class="closing">Esta história inspira esperança e mostra que a reconstrução é possível com apoio e determinação. Se você está passando por situação similar, saiba que não está sozinha e que ajuda está disponível: ligue <a href="tel:180">180</a>.</p>';
         dialog._opener = opener || null;
-        if (typeof dialog.showModal === 'function') dialog.showModal(); else dialog.setAttribute('open', '');
+        var show = function () {
+            if (typeof dialog.showModal === 'function') dialog.showModal(); else dialog.setAttribute('open', '');
+        };
+        var card = opener && opener.closest('.relato-card');
+        var num = card && card.querySelector('.relato-n');
+        if (num && document.startViewTransition && !reduce) {
+            num.style.viewTransitionName = 'relato-numero';
+            var vt = document.startViewTransition(function () {
+                num.style.viewTransitionName = '';
+                modalContent.querySelector('.relato-n').style.viewTransitionName = 'relato-numero';
+                show();
+            });
+            vt.finished.then(function () { var b = modalContent.querySelector('.relato-n'); if (b) b.style.viewTransitionName = ''; });
+        } else {
+            show();
+        }
         dialog.scrollTop = 0;
         if (history.replaceState) history.replaceState(null, '', '#relato-' + r.id);
     }

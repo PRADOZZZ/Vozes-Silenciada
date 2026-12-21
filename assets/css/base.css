@@ -33,17 +33,19 @@
   --lilac-300: #cdb7d8;
   --lilac-100: #efe7f1;
 
-  --paper: #f6f1eb;
-  --paper-2: #eee6dd;
-  --card: #fbf8f4;
-  --ink: #1e1820;
-  --ink-2: #4a4150;
-  --ink-3: #6f6574;
-  --line: rgba(30, 24, 32, 0.13);
-  --line-strong: rgba(30, 24, 32, 0.24);
+  --paper: oklch(0.962 0.011 312);
+  --paper-2: oklch(0.925 0.018 312);
+  --card: oklch(0.982 0.006 312);
+  --ink: oklch(0.235 0.032 318);
+  --ink-2: oklch(0.42 0.03 318);
+  --ink-3: oklch(0.52 0.025 318);
+  --line: oklch(0.235 0.032 318 / 0.14);
+  --line-strong: oklch(0.235 0.032 318 / 0.26);
 
-  --alert: #a3213c;      /* do vermelho original (#c62828), menos saturado */
-  --alert-dark: #7f1830;
+  --alert: oklch(0.5 0.19 22);
+  --night: oklch(0.205 0.03 318);
+  --lilas: oklch(0.5 0.13 312);
+  --alert-dark: oklch(0.42 0.17 22);
   --ok: #2f6b4f;
 
   --serif: "Playfair Display", Georgia, "Times New Roman", serif;
@@ -115,13 +117,13 @@ em { font-style: italic; }
   background: var(--paper); color: var(--ink);
   box-shadow: 0 1px 0 var(--line);
 }
-.safety-strip { background: #1c171b; color: #efe8e2; font-size: .9rem; }
+.safety-strip { background: var(--night); color: var(--paper); font-size: .9rem; }
 .safety-strip .wrap { height: 40px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .safety-strip p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .safety-strip a { color: #fff; font-weight: 700; text-underline-offset: 3px; }
 .exit-link {
   flex: none; display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 12px;
-  border-radius: 6px; background: #efe8e2; color: #1c171b; font-weight: 700; font-size: .86rem;
+  border-radius: 6px; background: var(--paper); color: var(--night); font-weight: 700; font-size: .86rem;
 }
 .exit-link:hover { background: #fff; }
 .exit-link kbd { font-family: var(--sans); font-size: .7rem; font-weight: 600; border: 1px solid rgba(28,23,27,.3); border-radius: 4px; padding: 0 5px; }
@@ -236,14 +238,14 @@ em { font-style: italic; }
 .section-title { font-size: clamp(2rem, 4.4vw, 3.3rem); max-width: 18ch; }
 .lead { font-size: clamp(1.08rem, 1.6vw, 1.22rem); color: var(--ink-2); max-width: 60ch; margin-top: 20px; }
 .on-dark .lead { color: rgba(246, 241, 235, .78); }
-.on-dark { background: #1c171b; color: var(--paper); }
+.on-dark { background: var(--night); color: var(--paper); }
 
 .source { font-size: .84rem; color: var(--ink-3); }
 .source a { text-underline-offset: 3px; }
 .on-dark .source { color: rgba(246, 241, 235, .6); }
 
 /* ---------- Rodapé ---------- */
-.site-footer { background: #1c171b; color: rgba(246, 241, 235, .82); padding: 80px 0 64px; font-size: .97rem; }
+.site-footer { background: var(--night); color: rgba(246, 241, 235, .82); padding: 80px 0 64px; font-size: .97rem; }
 .site-footer .grid { display: grid; grid-template-columns: 1.4fr 1fr 1.2fr; gap: 48px; }
 .site-footer h4 { color: var(--paper); font-size: .82rem; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 18px; font-weight: 650; }
 .site-footer .brand { color: var(--paper); margin-bottom: 16px; font-size: 1.4rem; }
@@ -285,6 +287,6 @@ em { font-style: italic; }
   font-style: normal;
   font-display: swap;
 }
-:root { --hand: "Reenie Beanie", "Bradley Hand", cursive; --pen: #b3263f; }
+:root { --hand: "Reenie Beanie", "Bradley Hand", cursive; --pen: oklch(0.52 0.2 24); }
 .hand { font-family: var(--hand); color: var(--pen); font-size: 1.75rem; line-height: 1.05; font-weight: 400; letter-spacing: .01em; }
 .scribble { max-width: none; fill: none; stroke: var(--pen); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
