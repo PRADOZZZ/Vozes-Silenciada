@@ -1,7 +1,25 @@
 /* Página inicial */
 
 /* ---------- Abertura: letra grande, feita para ser lida de longe ---------- */
-.hero { padding: calc(var(--header-h) + clamp(28px, 5vw, 72px)) 0 clamp(56px, 7vw, 96px); overflow: hidden; }
+.hero {
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: 100svh; display: flex; align-items: flex-end;
+  padding: calc(var(--header-h) + clamp(28px, 5vw, 72px)) 0 clamp(44px, 6vw, 84px);
+  color: var(--paper); background: var(--night);
+}
+.hero > .wrap { width: 100%; }
+/* foto em preto e branco tingida de lilás, escurecendo para baixo onde fica o texto */
+.hero-bg { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+.hero-bg img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1) contrast(1.1) brightness(1.25); }
+.hero-bg::after { content: ""; position: absolute; inset: 0; background: var(--lilas); mix-blend-mode: multiply; opacity: .6; }
+.hero-bg::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, transparent 45%, oklch(0.205 0.03 318 / .9) 100%); }
+.hero .mega { color: var(--paper); }
+.hero .hero-text { color: oklch(0.9 0.015 312); }
+.hero .plain-link { color: var(--paper); }
+.hero .hero-foot { border-top-color: oklch(0.962 0.011 312 / .35); }
+.hero .hand { color: oklch(0.72 0.17 22); }
+.hero-credit { position: absolute; right: var(--gutter); bottom: 12px; margin: 0; font-size: .75rem; color: oklch(0.9 0.015 312 / .7); }
+.hero-credit a { color: inherit; }
 .mega {
   font-size: clamp(3.3rem, 11.6vw, 11rem);
   font-weight: 500; line-height: .96; letter-spacing: -0.035em;
@@ -27,6 +45,7 @@
   .hero-note { margin: 18px 0 0; }
   .scribble-arrow { display: none; }
   .hero-foot { grid-template-columns: 1fr; }
+  .hero-bg img { object-position: 56% 50%; }
 }
 
 /* ---------- Contagem (rolagem) ---------- */

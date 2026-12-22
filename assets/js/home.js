@@ -22,11 +22,17 @@
     if (!hasGsap || !lines.length) return;
     prepDraw([].slice.call(under).concat([].slice.call(arrow)));
     var tl = gsap.timeline({ delay: 0.15 });
-    tl.from(lines, { yPercent: 105, duration: 1.1, ease: 'power4.out', stagger: 0.12 })
+    tl.from('.hero-bg img', { scale: 1.08, duration: 1.8, ease: 'power2.out' }, 0)
+      .from(lines, { yPercent: 105, duration: 1.1, ease: 'power4.out', stagger: 0.12 }, 0.1)
       .to(under, { strokeDashoffset: 0, duration: 0.55, ease: 'power2.inOut', stagger: 0.18 }, '-=0.35')
       .from('.hero-foot', { opacity: 0, y: 16, duration: 0.7, ease: 'power3.out' }, '-=0.5')
       .from('.hero-note', { opacity: 0, duration: 0.4 }, '-=0.1')
       .to(arrow, { strokeDashoffset: 0, duration: 0.4, ease: 'power2.out', stagger: 0.15 }, '<');
+
+    gsap.to('.hero-bg img', {
+      yPercent: 12, ease: 'none',
+      scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
+    });
 
     // ao rolar, as linhas se afastam em velocidades diferentes
     var parts = document.querySelectorAll('.mega .line');
